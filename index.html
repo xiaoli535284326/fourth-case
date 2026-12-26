@@ -1,10 +1,241 @@
 
+
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>初中单词词根串记 · 卡片三</title>
+<html lang="zh-CN" data-inspector-id="html:410d53cb:0">
+<head data-inspector-id="html:410d53cb:1"><script id="ccm-html-header-ssr-bootstrap">(function parentBootstrap(material, options) {
+  if (window.__CCM_HEADER_SSR__ || document.getElementById('miaoda-html-comment')) {
+    return;
+  }
+  const mobile = /\b(Android|iOS|iPadOS|iPhone|iPad|iPod|HarmonyOS|Mobile)\b/i.test(navigator.userAgent) ||
+    (navigator.maxTouchPoints > 1 && /Macintosh/i.test(navigator.userAgent));
+  const frame = document.createElement('iframe');
+  frame.id = 'miaoda-html-comment';
+  frame.title = '评论';
+  frame.allow = 'clipboard-write; clipboard-read';
+  frame.referrerPolicy = 'no-referrer';
+  frame.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;border:0;background:transparent;z-index:2147482000;clip-path:inset(100%);color-scheme:light';
+  // Appended without moving or rewriting any user nodes, even before body.
+  frame.src = options.src;
+  document.documentElement.appendChild(frame);
+  if (mobile) {
+    return;
+  }
+  const page = document.documentElement;
+  const originalPadding = page.style.getPropertyValue('padding-top');
+  const originalPriority = page.style.getPropertyPriority('padding-top');
+  const originalBoxSizing = page.style.getPropertyValue('box-sizing');
+  const originalBoxSizingPriority = page.style.getPropertyPriority('box-sizing');
+  let nativePadding = getComputedStyle(page).paddingTop;
+  const COLLAPSED_STORAGE_KEY = 'ccm.html-header.collapsed.v1';
+  function readSavedCollapsed() {
+    try {
+      const saved = window.localStorage && window.localStorage.getItem(COLLAPSED_STORAGE_KEY);
+      return saved === '1' ? true : saved === '0' ? false : undefined;
+    } catch {
+      return undefined;
+    }
+  }
+  function writeSavedCollapsed(value) {
+    try {
+      if (window.localStorage) {
+        window.localStorage.setItem(COLLAPSED_STORAGE_KEY, value ? '1' : '0');
+      }
+    } catch {
+      /* Ignore storage access errors in restricted browsing modes. */
+    }
+  }
+  const defaultCollapsed = options.collapsed !== false;
+  const savedCollapsed = defaultCollapsed ? undefined : readSavedCollapsed();
+  let collapsed = savedCollapsed !== undefined ? savedCollapsed : defaultCollapsed;
+  let touched = savedCollapsed !== undefined;
+  let userTouched = false;
+  let active = true;
+  let transferred = false;
+  const host = document.createElement('div');
+  host.id = 'ccm-html-header-ssr';
+  host.setAttribute('data-miaoda-overlay', '');
+  host.style.cssText = 'all:initial;position:fixed;inset:0;z-index:2147482100;pointer-events:none';
+  const shadow = host.attachShadow({ mode: 'open' });
+  const style = document.createElement('style');
+  style.textContent = ':host{all:initial}*{box-sizing:border-box}' + material.css;
+  shadow.appendChild(style);
+  const template = document.createElement('template');
+  template.innerHTML = material.markup;
+  shadow.appendChild(template.content.cloneNode(true));
+  const root = shadow.querySelector('.ccm-header-shell');
+  const header = shadow.querySelector('.ccm-header');
+  const restore = shadow.querySelector('[data-header-restore]');
+  const surface = options.surface === 'feishu' || options.surface === 'doubao'
+    ? options.surface
+    : location.hostname.toLowerCase().endsWith('.feishu.link') ? 'feishu' : 'doubao';
+  root.setAttribute('data-surface', surface);
+  let initialTheme = (page.getAttribute('data-theme') || '').toLowerCase();
+  if (initialTheme !== 'dark' && initialTheme !== 'light') {
+    try {
+      const prefKey = `ccm.html-header.presentation.v1:${location.origin}${location.pathname}`;
+      const savedPref = window.sessionStorage && window.sessionStorage.getItem(prefKey);
+      const parsedPref = savedPref && savedPref.length <= 1024 ? JSON.parse(savedPref) : null;
+      if (parsedPref && parsedPref.version === 1 && (parsedPref.mode === 'dark' || parsedPref.mode === 'light')) {
+        initialTheme = parsedPref.mode;
+      }
+    } catch {
+      /* Ignore storage access errors in restricted browsing modes. */
+    }
+  }
+  if (initialTheme === 'dark' || initialTheme === 'light') {
+    root.setAttribute('data-theme', initialTheme);
+  }
+  const chinese = navigator.language.toLowerCase().startsWith('zh');
+  const t = key => material.wording[key][chinese ? 0 : 1];
+  shadow.querySelector('.ccm-header-title').textContent = options.title || t('webpage');
+  restore.setAttribute('aria-label', t('restore'));
+  const brand = shadow.querySelector('.ccm-header-watermark-brand');
+  if (chinese) {
+    const image = document.createElement('img');
+    image.src = material.watermarkImage;
+    image.alt = t('watermark');
+    brand.appendChild(image);
+  } else {
+    brand.textContent = t('watermark');
+  }
+  function restoreProperty(name, value, priority) {
+    if (value) {
+      page.style.setProperty(name, value, priority);
+    } else {
+      page.style.removeProperty(name);
+    }
+  }
+  function reserve() {
+    if (transferred) {
+      return;
+    }
+    if (collapsed) {
+      restoreProperty('padding-top', originalPadding, originalPriority);
+      restoreProperty('box-sizing', originalBoxSizing, originalBoxSizingPriority);
+    } else {
+      page.style.setProperty('padding-top', `calc(${nativePadding} + 64px)`, 'important');
+      page.style.setProperty('box-sizing', 'border-box', 'important');
+    }
+  }
+  function publishState() {
+    frame.contentWindow?.postMessage(
+      {
+        type: 'ccm-header-state',
+        version: 1,
+        collapsed,
+        touched,
+        persisted: !userTouched && touched,
+        userAction: userTouched,
+      },
+      options.origin,
+    );
+  }
+  function setCollapsed(value, userAction) {
+    if (!active) {
+      return;
+    }
+    collapsed = value;
+    if (userAction) {
+      touched = true;
+      userTouched = true;
+      if (!defaultCollapsed) {
+        writeSavedCollapsed(collapsed);
+      }
+      root.toggleAttribute('data-header-no-transition', false);
+    }
+    root.toggleAttribute('data-header-collapsed', collapsed);
+    header.hidden = collapsed;
+    restore.hidden = !collapsed;
+    reserve();
+    publishState();
+  }
+  function onEscape(event) {
+    if (event.key === 'Escape' && !event.defaultPrevented && collapsed) {
+      setCollapsed(false, true);
+    }
+  }
+  function onMessage(event) {
+    if (event.source !== frame.contentWindow || event.origin !== options.origin) {
+      return;
+    }
+    if (event.data?.type === 'ccm-header-ready' && event.data.version === 1) {
+      publishState();
+    }
+    if (event.data?.channel === 'ccm-comment-bootstrap' && event.data.type === 'error') {
+      release(false);
+    }
+  }
+  function captureNative() {
+    if (!active) {
+      return;
+    }
+    // Author CSS and the parsed html inline style are now present. Remove our
+    // own override only within this task, so no intermediate frame is painted.
+    restoreProperty('padding-top', originalPadding, originalPriority);
+    nativePadding = getComputedStyle(page).paddingTop;
+    reserve();
+  }
+  function stop() {
+    active = false;
+    clearTimeout(timer);
+    document.removeEventListener('keydown', onEscape);
+    document.removeEventListener('DOMContentLoaded', captureNative);
+    window.removeEventListener('message', onMessage);
+    host.remove();
+    if (window.__CCM_HEADER_SSR__ === coordinator) {
+      delete window.__CCM_HEADER_SSR__;
+    }
+  }
+  function release(transfer) {
+    const state = { version: 1, collapsed, touched, height: collapsed ? 0 : 64,
+      originalPadding, originalPriority, nativePadding, originalBoxSizing, originalBoxSizingPriority,
+      title: options.title || t('webpage') };
+    if (active) {
+      if (transfer) {
+        transferred = true;
+        root.toggleAttribute('data-header-handing-off', true);
+        document.removeEventListener('DOMContentLoaded', captureNative);
+      } else {
+        stop();
+        restoreProperty('padding-top', originalPadding, originalPriority);
+        restoreProperty('box-sizing', originalBoxSizing, originalBoxSizingPriority);
+      }
+    }
+    return state;
+  }
+  const coordinator = {
+    version: 1,
+    getState: () => ({ active, transferred, collapsed, touched, userAction: userTouched, height: collapsed ? 0 : 64 }),
+    takeOver: () => release(true),
+    completeTakeOver: () => {
+      if (active) {
+        stop();
+      }
+    },
+    release: () => release(false),
+  };
+  window.__CCM_HEADER_SSR__ = coordinator;
+  restore.addEventListener('click', () => setCollapsed(false, true));
+  document.addEventListener('keydown', onEscape);
+  document.addEventListener('DOMContentLoaded', captureNative, { once: true });
+  window.addEventListener('message', onMessage);
+  root.toggleAttribute('data-header-no-transition', true);
+  document.documentElement.appendChild(host);
+  setCollapsed(collapsed, false);
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => {
+      if (active) {
+        root.toggleAttribute('data-header-no-transition', false);
+      }
+    });
+  }
+  const timer = window.setTimeout(() => release(false), 30000);
+  performance.mark('ccm-html-header-ssr-visible');
+})({"version":1,"sources":["src/header/ssr-style.css","src/header/restore-icon.ts","src/header/i18n.ts","src/header/watermark.ts"],"sourceHash":"37d2463a4f486e5c6d606affb8e881ae847dcfc333c150634f5258044a0034e7","css":"/* Public first-frame Header skeleton, restore control, and watermark styles. */\n.ccm-header-shell {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-shadow: 0 4px 8px -8px rgba(31, 35, 41, 6%), 0 6px 12px rgba(31, 35, 41, 4%),\n    0 8px 24px 8px rgba(31, 35, 41, 4%);\n\n  position: fixed;\n  z-index: 100;\n  inset: 0;\n  pointer-events: none;\n  font: 14px/1.5 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;\n  color: var(--ccm-header-text);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell {\n    --ccm-header-bg: #1a1a1a;\n    --ccm-header-text: #ebebeb;\n    --ccm-header-subtext: #a6a6a6;\n    --ccm-header-icon: #ebebeb;\n    --ccm-header-border: rgba(235, 235, 235, 15%);\n    --ccm-header-hover: rgba(235, 235, 235, 8%);\n  }\n}\n\n.ccm-header-shell [hidden] {\n  display: none !important;\n}\n\n.ccm-header-shell button {\n  font: inherit;\n  color: inherit;\n  cursor: pointer;\n  border: 0;\n  background: none;\n  box-sizing: border-box;\n}\n\n.ccm-header-shell button:focus-visible {\n  outline: 2px solid #1456f0;\n  outline-offset: 2px;\n}\n\n.ccm-header-shell svg {\n  width: 18px;\n  height: 18px;\n  fill: none;\n  stroke: currentcolor;\n  stroke-width: 1.7;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n}\n\n.ccm-header {\n  height: 64px;\n  box-sizing: border-box;\n  border-bottom: 0.5px solid var(--ccm-header-border);\n  background: var(--ccm-header-bg);\n  pointer-events: auto;\n  transform: translateY(0);\n  opacity: 1;\n  visibility: visible;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 0s;\n}\n\n.ccm-header-shell[data-header-collapsed] .ccm-header,\n.ccm-header-shell .ccm-header[hidden] {\n  display: block !important;\n  transform: translateY(-100%);\n  opacity: 1;\n  visibility: hidden;\n  pointer-events: none;\n  transition:\n    transform 240ms cubic-bezier(0.4, 0, 0.2, 1),\n    visibility 0s linear 240ms;\n}\n\n.ccm-header-shell[data-header-ssr][data-header-collapsed] .ccm-header,\n.ccm-header-shell[data-header-ssr] .ccm-header[hidden] {\n  display: grid !important;\n}\n\n.ccm-header-shell[data-header-no-transition] .ccm-header {\n  transition: none !important;\n}\n\n.ccm-header-shell:not([data-header-collapsed]) ~ #ccm-comment-root {\n  top: 64px;\n  height: calc(100% - 64px);\n}\n\n.ccm-header-shell[data-header-collapsed] ~ #ccm-comment-root {\n  top: 0;\n  height: 100%;\n}\n\n.ccm-header-main {\n  height: 40px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  padding: 4px 20px 0;\n  box-sizing: border-box;\n}\n\n.ccm-header-title-group {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  min-width: 0;\n  flex: 1;\n}\n\n.ccm-header-title {\n  overflow: hidden;\n  white-space: nowrap;\n  text-overflow: ellipsis;\n  font-weight: 500;\n}\n\n.ccm-header-actions {\n  display: flex;\n  align-items: center;\n  gap: 8px;\n  flex-shrink: 0;\n}\n\n.ccm-header-icon-button {\n  width: 32px;\n  height: 32px;\n  display: inline-flex;\n  align-items: center;\n  justify-content: center;\n  padding: 0;\n  border-radius: 6px;\n}\n\n.ccm-header-icon-button svg {\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-icon-button:hover {\n  background: var(--ccm-header-hover);\n}\n\n.ccm-header-details {\n  padding: 0 20px;\n  height: 23px;\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  font-size: 12px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-restore {\n  position: fixed;\n  top: 0;\n  left: 50%;\n  transform: translateX(-50%);\n  width: 50px;\n  height: 20px;\n  display: flex;\n  align-items: center;\n  justify-content: center;\n  border-radius: 0 0 8px 8px;\n  background: var(--ccm-header-bg) !important;\n  color: var(--ccm-header-icon);\n  border: 0.5px solid var(--ccm-header-border) !important;\n  border-top: 0 !important;\n  box-shadow: var(--ccm-header-shadow);\n  pointer-events: auto;\n}\n\n.ccm-header-restore svg {\n  width: 12px;\n  height: 12px;\n  fill: currentcolor;\n  stroke: none;\n}\n\n.ccm-header-watermark {\n  position: fixed;\n  bottom: 20px;\n  right: 20px;\n  height: 24px;\n  border-radius: 6px;\n  display: flex;\n  align-items: center;\n  background: rgba(77, 77, 77, 70%);\n  color: #fff;\n  pointer-events: auto;\n  box-shadow: none;\n}\n\n.ccm-header-watermark-brand {\n  display: flex;\n  align-items: center;\n  padding: 0 8px;\n  height: 24px;\n  color: #fff;\n  white-space: nowrap;\n  font-size: 12px !important;\n  font-weight: 400;\n  line-height: 12px;\n}\n\n.ccm-header-watermark-brand img {\n  display: block;\n  width: auto;\n  height: 12px;\n  max-width: none;\n}\n\n.ccm-header-shell[data-header-ssr] {\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n@media (prefers-color-scheme: dark) {\n  .ccm-header-shell[data-header-ssr] {\n    --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n    --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n  }\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='dark'] {\n  --ccm-header-bg: #1a1a1a;\n  --ccm-header-text: #ebebeb;\n  --ccm-header-subtext: #a6a6a6;\n  --ccm-header-icon: #ebebeb;\n  --ccm-header-border: rgba(235, 235, 235, 15%);\n  --ccm-header-hover: rgba(235, 235, 235, 8%);\n  --ccm-header-sk-base: rgba(235, 235, 235, 9%);\n  --ccm-header-sk-highlight: rgba(235, 235, 235, 16%);\n}\n\n.ccm-header-shell[data-header-ssr][data-theme='light'] {\n  --ccm-header-bg: #fff;\n  --ccm-header-text: #1f2329;\n  --ccm-header-subtext: #646a73;\n  --ccm-header-icon: #8f959e;\n  --ccm-header-border: #dee0e3;\n  --ccm-header-hover: rgba(31, 35, 41, 8%);\n  --ccm-header-sk-base: rgba(31, 35, 41, 7%);\n  --ccm-header-sk-highlight: rgba(31, 35, 41, 13%);\n}\n\n.ccm-header-shell[data-header-handing-off],\n.ccm-header-shell[data-header-handing-off] * {\n  pointer-events: none !important;\n}\n\n@keyframes ccm-header-sk-shimmer {\n  0% {\n    background-position: 100% 0;\n  }\n\n  100% {\n    background-position: -100% 0;\n  }\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header {\n  display: grid;\n  grid-template-columns: minmax(0, 1fr) auto;\n  grid-template-rows: 26px 18px;\n  align-items: center;\n  gap: 4px 12px;\n  padding: 8px 20px;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header {\n  grid-template-columns: auto minmax(0, 1fr) auto;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-main {\n  display: contents;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-skeleton-home {\n  display: none;\n  align-items: center;\n  gap: 12px;\n  grid-column: 1;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-skeleton-home {\n  display: flex;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title-group {\n  grid-column: 1;\n  grid-row: 1;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-title-group {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-title {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  margin: -1px;\n  overflow: hidden;\n  clip: rect(0, 0, 0, 0);\n  white-space: nowrap;\n  border: 0;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-details {\n  grid-column: 1;\n  grid-row: 2;\n  height: auto;\n  padding: 0;\n  gap: 10px;\n  min-width: 0;\n  overflow: hidden;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-details {\n  grid-column: 2;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-actions {\n  grid-column: 2;\n  grid-row: 1 / 3;\n  align-self: center;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-actions {\n  grid-column: 3;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-icon-button {\n  width: 28px;\n  height: 28px;\n  color: var(--ccm-header-subtext);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk {\n  display: inline-block;\n  flex-shrink: 0;\n  border-radius: 4px;\n  background: linear-gradient(\n    90deg,\n    var(--ccm-header-sk-base) 25%,\n    var(--ccm-header-sk-highlight) 50%,\n    var(--ccm-header-sk-base) 75%\n  );\n  background-size: 200% 100%;\n  animation: ccm-header-sk-shimmer 1.4s ease-in-out infinite;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-home {\n  width: 24px;\n  height: 24px;\n  border-radius: 6px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-tenant {\n  width: 60px;\n  height: 14px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-title {\n  width: 168px;\n  max-width: 36vw;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-mini {\n  width: 16px;\n  height: 16px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-sm {\n  width: 54px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-md {\n  width: 112px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-meta-lg {\n  width: 152px;\n  height: 12px;\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-divider {\n  display: inline-block;\n  flex-shrink: 0;\n  width: 1px;\n  height: 16px;\n  background: var(--ccm-header-border);\n}\n\n.ccm-header-shell[data-header-ssr] .ccm-header-sk-feishu-only {\n  display: none;\n}\n\n.ccm-header-shell[data-header-ssr][data-surface='feishu'] .ccm-header-sk-feishu-only {\n  display: inline-block;\n}\n\n@media (prefers-reduced-motion: reduce) {\n  .ccm-header,\n  .ccm-header-shell[data-header-collapsed] .ccm-header,\n  .ccm-header-shell .ccm-header[hidden],\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk {\n    transition: none;\n    animation: none;\n  }\n}\n\n@media (max-width: 768px) {\n  .ccm-header-shell[data-header-ssr] .ccm-header {\n    padding: 8px 12px;\n  }\n\n  .ccm-header-shell[data-header-ssr] .ccm-header-sk-hide-compact {\n    display: none !important;\n  }\n}\n","markup":"\u003cdiv class=\"ccm-header-shell\" data-header-collapsed data-header-ssr>\u003cheader class=\"ccm-header\" aria-busy=\"true\">\u003cdiv class=\"ccm-header-main\">\u003cdiv class=\"ccm-header-skeleton-home\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-home\">\u003c/span>\u003cspan class=\"ccm-header-sk-divider\">\u003c/span>\u003c/div>\u003cdiv class=\"ccm-header-title-group\">\u003cspan class=\"ccm-header-title\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-tenant\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-title\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini\" aria-hidden=\"true\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-mini ccm-header-sk-feishu-only\" aria-hidden=\"true\">\u003c/span>\u003c/div>\u003cnav class=\"ccm-header-actions\">\u003c/nav>\u003c/div>\u003cdiv class=\"ccm-header-details\" aria-hidden=\"true\">\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-sm\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-md\">\u003c/span>\u003cspan class=\"ccm-header-sk ccm-header-sk-meta-lg ccm-header-sk-hide-compact\">\u003c/span>\u003c/div>\u003c/header>\u003cbutton type=\"button\" class=\"ccm-header-restore\" data-header-restore>\u003csvg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\u003cpath d=\"M2.293 7.707a1 1 0 0 1 1.414 0L12 16l8.293-8.293a1 1 0 1 1 1.414 1.414l-8.293 8.293a2 2 0 0 1-2.828 0L2.293 9.121a1 1 0 0 1 0-1.414Z\">\u003c/path>\u003c/svg>\u003c/button>\u003cdiv class=\"ccm-header-watermark\">\u003cspan class=\"ccm-header-watermark-brand\">\u003c/span>\u003c/div>\u003c/div>","wording":{"webpage":["网页","Webpage"],"fullScreen":["全屏","Full screen"],"restore":["显示工具栏","Show toolbar"],"watermark":["豆包 AI 生成","Generated by Doubao AI"]},"watermarkImage":"https://lf3-static.bytednsdoc.com/obj/eden-cn/LMfspH/ljhwZthlaukjlkulzlp/miaoda-ui/Doubao_watermark_aigc.svg"},{"src":"https://comment.doubao.link/iframe","origin":"https://comment.doubao.link","title":"word-memo-4-split","collapsed":true,"surface":"doubao"});</script><base href="/app/app_17m5hkqdj9p/"><script src="https://lf3-short.ibytedapm.com/slardar/fe/sdk-web/browser.cn.js" crossorigin="anonymous"></script><script>if(window.Slardar){Slardar("context.merge",{app_id:"app_17m5hkqdj9p",user_id:"",tenant_id:"6180135874",app_type:"9",arch_type:"4"});Slardar("init",{bid:"flow_web",env:"cn-release-production-samantha"});Slardar("start")}</script><script>(function(e,t){e.LogAnalyticsObject=t;if(!e[t]){function c(){c.q.push(arguments)}c.q=[];e[t]=c}e[t].l=+new Date})(window,"collectEvent");var s=document.createElement("script");s.src="https://lf3-cdn-tos.bytescm.com/obj/static/log-sdk/collect/5.1/collect.js";s.crossOrigin="anonymous";s.async=true;s.onerror=function(){console.warn("Failed to load Tea script")};document.head.appendChild(s)</script><script>window.appId="app_17m5hkqdj9p";window.userId="";window.tenantId="6180135874";window.csrfToken="a286e67212562426695211f95a6b53ed747eece896580ac723b4c929721210da";window.appEnv="runtime";window.__teaChannelDomain__="https://mcs-bd.feishu.cn";window.__miaodaCommentIframeOrigin__="https://comment.doubao.link";globalThis.CLIENT_BASE_PATH="/app/app_17m5hkqdj9p";globalThis.ENVIRONMENT="online"</script><script>"use strict";var MiaodaRuntime=(()=>{var Ne=Object.create;var M=Object.defineProperty;var Fe=Object.getOwnPropertyDescriptor;var He=Object.getOwnPropertyNames;var xe=Object.getPrototypeOf,Oe=Object.prototype.hasOwnProperty;var D=(t,e)=>()=>(e||t((e={exports:{}}).exports,e),e.exports),G=(t,e)=>{for(var o in e)M(t,o,{get:e[o],enumerable:!0})},Q=(t,e,o,h)=>{if(e&&typeof e=="object"||typeof e=="function")for(let l of He(e))!Oe.call(t,l)&&l!==o&&M(t,l,{get:()=>e[l],enumerable:!(h=Fe(e,l))||h.enumerable});return t};var Z=(t,e,o)=>(o=t!=null?Ne(xe(t)):{},Q(e||!t||!t.__esModule?M(o,"default",{value:t,enumerable:!0}):o,t)),De=t=>Q(M({},"__esModule",{value:!0}),t);var ee=D((Y,B)=>{"use strict";(function(t){"use strict";function e(n,m){var r=(n&65535)+(m&65535),I=(n>>16)+(m>>16)+(r>>16);return I<<16|r&65535}function o(n,m){return n<<m|n>>>32-m}function h(n,m,r,I,k,S){return e(o(e(e(m,n),e(I,S)),k),r)}function l(n,m,r,I,k,S,E){return h(m&r|~m&I,n,m,k,S,E)}function p(n,m,r,I,k,S,E){return h(m&I|r&~I,n,m,k,S,E)}function f(n,m,r,I,k,S,E){return h(m^r^I,n,m,k,S,E)}function g(n,m,r,I,k,S,E){return h(r^(m|~I),n,m,k,S,E)}function v(n,m){n[m>>5]|=128<<m%32,n[(m+64>>>9<<4)+14]=m;var r,I,k,S,E,c=1732584193,s=-271733879,d=-1732584194,a=271733878;for(r=0;r<n.length;r+=16)I=c,k=s,S=d,E=a,c=l(c,s,d,a,n[r],7,-680876936),a=l(a,c,s,d,n[r+1],12,-389564586),d=l(d,a,c,s,n[r+2],17,606105819),s=l(s,d,a,c,n[r+3],22,-1044525330),c=l(c,s,d,a,n[r+4],7,-176418897),a=l(a,c,s,d,n[r+5],12,1200080426),d=l(d,a,c,s,n[r+6],17,-1473231341),s=l(s,d,a,c,n[r+7],22,-45705983),c=l(c,s,d,a,n[r+8],7,1770035416),a=l(a,c,s,d,n[r+9],12,-1958414417),d=l(d,a,c,s,n[r+10],17,-42063),s=l(s,d,a,c,n[r+11],22,-1990404162),c=l(c,s,d,a,n[r+12],7,1804603682),a=l(a,c,s,d,n[r+13],12,-40341101),d=l(d,a,c,s,n[r+14],17,-1502002290),s=l(s,d,a,c,n[r+15],22,1236535329),c=p(c,s,d,a,n[r+1],5,-165796510),a=p(a,c,s,d,n[r+6],9,-1069501632),d=p(d,a,c,s,n[r+11],14,643717713),s=p(s,d,a,c,n[r],20,-373897302),c=p(c,s,d,a,n[r+5],5,-701558691),a=p(a,c,s,d,n[r+10],9,38016083),d=p(d,a,c,s,n[r+15],14,-660478335),s=p(s,d,a,c,n[r+4],20,-405537848),c=p(c,s,d,a,n[r+9],5,568446438),a=p(a,c,s,d,n[r+14],9,-1019803690),d=p(d,a,c,s,n[r+3],14,-187363961),s=p(s,d,a,c,n[r+8],20,1163531501),c=p(c,s,d,a,n[r+13],5,-1444681467),a=p(a,c,s,d,n[r+2],9,-51403784),d=p(d,a,c,s,n[r+7],14,1735328473),s=p(s,d,a,c,n[r+12],20,-1926607734),c=f(c,s,d,a,n[r+5],4,-378558),a=f(a,c,s,d,n[r+8],11,-2022574463),d=f(d,a,c,s,n[r+11],16,1839030562),s=f(s,d,a,c,n[r+14],23,-35309556),c=f(c,s,d,a,n[r+1],4,-1530992060),a=f(a,c,s,d,n[r+4],11,1272893353),d=f(d,a,c,s,n[r+7],16,-155497632),s=f(s,d,a,c,n[r+10],23,-1094730640),c=f(c,s,d,a,n[r+13],4,681279174),a=f(a,c,s,d,n[r],11,-358537222),d=f(d,a,c,s,n[r+3],16,-722521979),s=f(s,d,a,c,n[r+6],23,76029189),c=f(c,s,d,a,n[r+9],4,-640364487),a=f(a,c,s,d,n[r+12],11,-421815835),d=f(d,a,c,s,n[r+15],16,530742520),s=f(s,d,a,c,n[r+2],23,-995338651),c=g(c,s,d,a,n[r],6,-198630844),a=g(a,c,s,d,n[r+7],10,1126891415),d=g(d,a,c,s,n[r+14],15,-1416354905),s=g(s,d,a,c,n[r+5],21,-57434055),c=g(c,s,d,a,n[r+12],6,1700485571),a=g(a,c,s,d,n[r+3],10,-1894986606),d=g(d,a,c,s,n[r+10],15,-1051523),s=g(s,d,a,c,n[r+1],21,-2054922799),c=g(c,s,d,a,n[r+8],6,1873313359),a=g(a,c,s,d,n[r+15],10,-30611744),d=g(d,a,c,s,n[r+6],15,-1560198380),s=g(s,d,a,c,n[r+13],21,1309151649),c=g(c,s,d,a,n[r+4],6,-145523070),a=g(a,c,s,d,n[r+11],10,-1120210379),d=g(d,a,c,s,n[r+2],15,718787259),s=g(s,d,a,c,n[r+9],21,-343485551),c=e(c,I),s=e(s,k),d=e(d,S),a=e(a,E);return[c,s,d,a]}function L(n){var m,r="",I=n.length*32;for(m=0;m<I;m+=8)r+=String.fromCharCode(n[m>>5]>>>m%32&255);return r}function w(n){var m,r=[];for(r[(n.length>>2)-1]=void 0,m=0;m<r.length;m+=1)r[m]=0;var I=n.length*8;for(m=0;m<I;m+=8)r[m>>5]|=(n.charCodeAt(m/8)&255)<<m%32;return r}function C(n){return L(v(w(n),n.length*8))}function T(n,m){var r,I=w(n),k=[],S=[],E;for(k[15]=S[15]=void 0,I.length>16&&(I=v(I,n.length*8)),r=0;r<16;r+=1)k[r]=I[r]^909522486,S[r]=I[r]^1549556828;return E=v(k.concat(w(m)),512+m.length*8),L(v(S.concat(E),640))}function _(n){var m="0123456789abcdef",r="",I,k;for(k=0;k<n.length;k+=1)I=n.charCodeAt(k),r+=m.charAt(I>>>4&15)+m.charAt(I&15);return r}function R(n){return unescape(encodeURIComponent(n))}function i(n){return C(R(n))}function u(n){return _(i(n))}function b(n,m){return T(R(n),R(m))}function y(n,m){return _(b(n,m))}function P(n,m,r){return m?r?b(m,n):y(m,n):r?i(n):u(n)}typeof define=="function"&&define.amd?define(function(){return P}):typeof B=="object"&&B.exports?B.exports=P:t.md5=P})(Y)});var ne=D((N,te)=>{"use strict";(function(t,e){typeof N=="object"?te.exports=N=e():typeof define=="function"&&define.amd?define([],e):t.CryptoJS=e()})(N,function(){var t=t||(function(e,o){var h=Object.create||(function(){function i(){}return function(u){var b;return i.prototype=u,b=new i,i.prototype=null,b}})(),l={},p=l.lib={},f=p.Base=(function(){return{extend:function(i){var u=h(this);return i&&u.mixIn(i),(!u.hasOwnProperty("init")||this.init===u.init)&&(u.init=function(){u.$super.init.apply(this,arguments)}),u.init.prototype=u,u.$super=this,u},create:function(){var i=this.extend();return i.init.apply(i,arguments),i},init:function(){},mixIn:function(i){for(var u in i)i.hasOwnProperty(u)&&(this[u]=i[u]);i.hasOwnProperty("toString")&&(this.toString=i.toString)},clone:function(){return this.init.prototype.extend(this)}}})(),g=p.WordArray=f.extend({init:function(i,u){i=this.words=i||[],u!=o?this.sigBytes=u:this.sigBytes=i.length*4},toString:function(i){return(i||L).stringify(this)},concat:function(i){var u=this.words,b=i.words,y=this.sigBytes,P=i.sigBytes;if(this.clamp(),y%4)for(var n=0;n<P;n++){var m=b[n>>>2]>>>24-n%4*8&255;u[y+n>>>2]|=m<<24-(y+n)%4*8}else for(var n=0;n<P;n+=4)u[y+n>>>2]=b[n>>>2];return this.sigBytes+=P,this},clamp:function(){var i=this.words,u=this.sigBytes;i[u>>>2]&=4294967295<<32-u%4*8,i.length=e.ceil(u/4)},clone:function(){var i=f.clone.call(this);return i.words=this.words.slice(0),i},random:function(i){for(var u=[],b=(function(r){var r=r,I=987654321,k=4294967295;return function(){I=36969*(I&65535)+(I>>16)&k,r=18e3*(r&65535)+(r>>16)&k;var S=(I<<16)+r&k;return S/=4294967296,S+=.5,S*(e.random()>.5?1:-1)}}),y=0,P;y<i;y+=4){var n=b((P||e.random())*4294967296);P=n()*987654071,u.push(n()*4294967296|0)}return new g.init(u,i)}}),v=l.enc={},L=v.Hex={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push((n>>>4).toString(16)),y.push((n&15).toString(16))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y+=2)b[y>>>3]|=parseInt(i.substr(y,2),16)<<24-y%8*4;return new g.init(b,u/2)}},w=v.Latin1={stringify:function(i){for(var u=i.words,b=i.sigBytes,y=[],P=0;P<b;P++){var n=u[P>>>2]>>>24-P%4*8&255;y.push(String.fromCharCode(n))}return y.join("")},parse:function(i){for(var u=i.length,b=[],y=0;y<u;y++)b[y>>>2]|=(i.charCodeAt(y)&255)<<24-y%4*8;return new g.init(b,u)}},C=v.Utf8={stringify:function(i){try{return decodeURIComponent(escape(w.stringify(i)))}catch{throw new Error("Malformed UTF-8 data")}},parse:function(i){return w.parse(unescape(encodeURIComponent(i)))}},T=p.BufferedBlockAlgorithm=f.extend({reset:function(){this._data=new g.init,this._nDataBytes=0},_append:function(i){typeof i=="string"&&(i=C.parse(i)),this._data.concat(i),this._nDataBytes+=i.sigBytes},_process:function(i){var u=this._data,b=u.words,y=u.sigBytes,P=this.blockSize,n=P*4,m=y/n;i?m=e.ceil(m):m=e.max((m|0)-this._minBufferSize,0);var r=m*P,I=e.min(r*4,y);if(r){for(var k=0;k<r;k+=P)this._doProcessBlock(b,k);var S=b.splice(0,r);u.sigBytes-=I}return new g.init(S,I)},clone:function(){var i=f.clone.call(this);return i._data=this._data.clone(),i},_minBufferSize:0}),_=p.Hasher=T.extend({cfg:f.extend(),init:function(i){this.cfg=this.cfg.extend(i),this.reset()},reset:function(){T.reset.call(this),this._doReset()},update:function(i){return this._append(i),this._process(),this},finalize:function(i){i&&this._append(i);var u=this._doFinalize();return u},blockSize:512/32,_createHelper:function(i){return function(u,b){return new i.init(b).finalize(u)}},_createHmacHelper:function(i){return function(u,b){return new R.HMAC.init(i,b).finalize(u)}}}),R=l.algo={};return l})(Math);return t})});var oe=D((F,re)=>{"use strict";(function(t,e){typeof F=="object"?re.exports=F=e(ne()):typeof define=="function"&&define.amd?define(["./core"],e):e(t.CryptoJS)})(F,function(t){return(function(){var e=t,o=e.lib,h=o.WordArray,l=o.Hasher,p=e.algo,f=[],g=p.SHA1=l.extend({_doReset:function(){this._hash=new h.init([1732584193,4023233417,2562383102,271733878,3285377520])},_doProcessBlock:function(v,L){for(var w=this._hash.words,C=w[0],T=w[1],_=w[2],R=w[3],i=w[4],u=0;u<80;u++){if(u<16)f[u]=v[L+u]|0;else{var b=f[u-3]^f[u-8]^f[u-14]^f[u-16];f[u]=b<<1|b>>>31}var y=(C<<5|C>>>27)+i+f[u];u<20?y+=(T&_|~T&R)+1518500249:u<40?y+=(T^_^R)+1859775393:u<60?y+=(T&_|T&R|_&R)-1894007588:y+=(T^_^R)-899497514,i=R,R=_,_=T<<30|T>>>2,T=C,C=y}w[0]=w[0]+C|0,w[1]=w[1]+T|0,w[2]=w[2]+_|0,w[3]=w[3]+R|0,w[4]=w[4]+i|0},_doFinalize:function(){var v=this._data,L=v.words,w=this._nDataBytes*8,C=v.sigBytes*8;return L[C>>>5]|=128<<24-C%32,L[(C+64>>>9<<4)+14]=Math.floor(w/4294967296),L[(C+64>>>9<<4)+15]=w,v.sigBytes=L.length*4,this._process(),this._hash},clone:function(){var v=l.clone.call(this);return v._hash=this._hash.clone(),v}});e.SHA1=l._createHelper(g),e.HmacSHA1=l._createHmacHelper(g)})(),t.SHA1})});var wt={};G(wt,{TrackKey:()=>V,comments:()=>O,name:()=>vt,reportTeaEvent:()=>j,version:()=>gt});var ue=Z(ee(),1),fe=Z(oe(),1);function A(){return window.appId||null}function U(){var o;let t="suda-csrf-token",e=document.cookie.split("; ");for(let h of e){let[l,p]=h.split("=");if(l===t)return decodeURIComponent(p)}return(o=window.csrfToken)!=null?o:null}function $(){let t=globalThis.CLIENT_BASE_PATH||"/";return/^\/app\/[^/]/.test(t)}function ie(){switch(globalThis.ENVIRONMENT){case"gray":return"PRE";case"online":return"ONLINE";default:return"BOE"}}function se(){return window.appEnv!=null?window.appEnv==="runtime":!0}function ae(){let t=navigator.userAgent,e=/(phone|pad|pod|iPhone|iPod|ios|iPad|Android|Mobile|BlackBerry|IEMobile|MQQBrowser|JUC|Fennec|wOSBrowser|BrowserNG|WebOS|Symbian|Windows Phone)/i.test(t),o=/iPad|Tab|Tablet/i.test(t)&&navigator.maxTouchPoints>1;return e||o}async function ce(){var h;let t=A();if(!t)return{code:1,msg:"appId is required",data:{}};let e=$()?`/app/${t}/__runtime__/api/v1/studio/lark/user_info`:`/spark/b/${t}/lark/user_info`;return await(await fetch(e,{headers:{"X-Suda-Csrf-Token":(h=U())!=null?h:""}})).json()}var V={VIEW:"aily_agent_artifact_page_view"},Ue="08a441",$e="42b91e";function de(t){let e=String(t);return(0,fe.default)(Ue+(0,ue.default)(e+$e)).toString()}var W=!1;async function We(){var p,f,g,v;let{data:t}=await ce(),{tenantID:e,userID:o}=t||{},h=o&&o!=="0"?de(o):void 0,l=e&&e!=="0"?de(e):void 0;(p=window.collectEvent)==null||p.call(window,"init",{app_id:788827,channel:"cn",disable_auto_pv:!1,enable_ab_test:!1,enable_debug:!1,enable_stay_duration:!0,reportTime:1e3}),(g=window.collectEvent)==null||g.call(window,"config",{user_unique_id:h,device_type:ae()?"mobile":"pc",evtParams:{open_from:(f=new URLSearchParams(window.location.search).get("open-from"))!=null?f:void 0,env:ie(),user_id:h,tenant_id:l}}),W=!0,(v=window.collectEvent)==null||v.call(window,"start")}async function j({trackKey:t,trackParams:e={}}){var o;try{W||(W=!0,await We()),(o=window.collectEvent)==null||o.call(window,t,e)}catch(h){console.error(h)}}function le(){return j({trackKey:V.VIEW,trackParams:{artifact_uid:A(),agent_id:"agent_miaoda",url:window.location.href}})}function pe(){if(typeof crypto!="undefined"&&crypto.getRandomValues){let e=new Uint8Array(8);return crypto.getRandomValues(e),Array.from(e).map(o=>o.toString(16).padStart(2,"0")).join("")}let t="";for(let e=0;e<16;e++)t+=Math.floor(Math.random()*16).toString(16);return t}var me="x_sdk_device_id";function Ve(){try{let t=localStorage.getItem(me);return t||(t=pe(),localStorage.setItem(me,t)),t}catch{return pe()}}function je(){let t=typeof navigator!="undefined"?navigator.userAgent:"";return t&&(/Android/i.test(t)&&/Mobile/i.test(t)||/iPhone|iPod/i.test(t)||/BlackBerry|IEMobile|Opera Mini/i.test(t))?"mobile":"desktop"}var ze="pageSessionID";function Je(){try{return new URLSearchParams(window.location.search).get(ze)||""}catch{return""}}function Xe(t={}){let e=t.pvId||Je();return{app_id:window.appId||"",tenant_id:window.tenantId||"",user_id:window.userId||"",did:Ve(),module:"app_web",app_env:"runtime",source_type:"user",device_type:je(),release_commit_id:window.__RELEASE_COMMIT_ID__||"",...e?{pv_id:e}:{}}}function he(t){let e=Math.round(t);if(!Number.isFinite(e))throw new RangeError(`toNanoString: \u975E\u6CD5\u65F6\u95F4\u6233 ${t}`);return typeof BigInt!="function"?e===0?"0":`${e}000000`:String(BigInt(e)*BigInt(1e6))}var Ke="1.0.2";function qe(t,e){let o=Xe(e),h=he(Date.now());return{metricsData:{resource:{attributes:{sdk_version:Ke,sdk_lang:"javascript",sdk_type:"client-frontend"}},metrics:[{name:"apaas_internal_metrics_pv_uv",description:"Count of page views",unit:"",scopeName:"apaas_internal_metrics_pv_uv",sum:{aggregationTemporality:1,isMonotonic:!0,dataPoints:t.map(l=>({attributes:{...o,url:l.url,path:l.path,referrer:l.referrer},startTimeUnixNano:he(l.timestampMs),timeUnixNano:h,asDouble:1}))}}]}}}function Ge(t,e,o={},h){if(e.length===0)return;let l;try{l=JSON.stringify(qe(e,h))}catch{return}try{fetch(t,{method:"POST",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":window.csrfToken||"",...o},body:l,keepalive:!0}).catch(()=>{})}catch{}}var z="__APAAS_PV_TRACKER_STARTED__";function Qe(){try{let t=window;return t[z]?!1:(t[z]=!0,!0)}catch{return!0}}function ge(){try{window[z]=!1}catch{}}var Ze=class ve{constructor(){this.started=!1,this.disposers=[],this.holdsPvReporting=!1,this.buffer=[]}static get instance(){return this._instance||(this._instance=new ve),this._instance}start(e){var o;if(!this.started&&Qe()){this.holdsPvReporting=!0,this.config=e,this.started=!0;try{this.listenRouteChanges(),this.registerLifecycleListeners();let h=(o=e.flushIntervalMs)!=null?o:1e4;this.flushTimer=setInterval(()=>this.flush(),h)}catch(h){throw this.started=!1,this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.holdsPvReporting=!1,ge(),h}}}shutdown(){this.flush(),this.flushTimer&&(clearInterval(this.flushTimer),this.flushTimer=void 0),this.firstFlushTimer&&(clearTimeout(this.firstFlushTimer),this.firstFlushTimer=void 0),this.started=!1;for(let e of this.disposers.splice(0))try{e()}catch{}this.holdsPvReporting&&(this.holdsPvReporting=!1,ge())}pageKey(){let{origin:e,pathname:o,search:h}=window.location;return`${e}${o}${h}`}scheduleFirstFlush(){var e;let o=(e=this.config)==null?void 0:e.firstFlushDelayMs;o==null||this.firstFlushTimer||(this.firstFlushTimer=setTimeout(()=>this.flush(),o))}recordPv(){let e=this.pageKey();this.lastKey!==e&&(this.lastKey=e,this.buffer.push({url:window.location.href,path:window.location.pathname,referrer:document.referrer,timestampMs:Date.now()}),this.scheduleFirstFlush())}flush(){if(!this.config||this.buffer.length===0)return;let e=this.buffer.splice(0);Ge(this.config.collectorUrl,e,this.config.headers,{pvId:this.config.pvId})}listenRouteChanges(){this.recordPv();let e=()=>this.recordPv();window.addEventListener("popstate",e),this.disposers.push(()=>window.removeEventListener("popstate",e)),this.patchHistory("pushState"),this.patchHistory("replaceState")}patchHistory(e){let o=history[e],h=()=>this.recordPv();history[e]=function(...l){let p=o.apply(this,l);return h(),p},this.disposers.push(()=>{history[e]=o})}registerLifecycleListeners(){let e=()=>{document.visibilityState==="hidden"&&this.flush()};document.addEventListener("visibilitychange",e),this.disposers.push(()=>document.removeEventListener("visibilitychange",e));let o=()=>this.flush();window.addEventListener("pagehide",o),this.disposers.push(()=>window.removeEventListener("pagehide",o))}},we=Ze.instance;function ye(){var o;let t=(o=A())!=null?o:"",e=$()?`/app/${t}/__runtime__/api/v1/observability/metrics/collect`:`/spark/app/${t}/runtime/api/v1/observability/metrics/collect`;we.start({collectorUrl:e})}var Ye=/\bLark\//i;function _e(){var e,o,h,l;let t=window;return typeof((h=(o=(e=t.webkit)==null?void 0:e.messageHandlers)==null?void 0:o.invokeNative)==null?void 0:h.postMessage)=="function"||typeof((l=t.Lark_Bridge)==null?void 0:l.invokeNative)=="function"?!0:Ye.test(navigator.userAgent)}function be({messageIds:t,token:e,docType:o=113}){var g,v;if(t.length===0||!e)return!1;let h={apiName:"markMiaodaFeedMessagesRead",data:{__v2__:!0,messageIds:t.map(String),token:e,docType:o}},l=window,p=(v=(g=l.webkit)==null?void 0:g.messageHandlers)==null?void 0:v.invokeNative;if(p!=null&&p.postMessage)return p.postMessage(h),!0;let f=l.Lark_Bridge;return f!=null&&f.invokeNative?(f.invokeNative(JSON.stringify(h)),!0):!1}var et=113,tt="/app/",nt="/__runtime__/api/v1/devops/read_lark_messages";function rt(t){if(!t||typeof t!="object")return[];let{data:e}=t;return Array.isArray(e)?e.map(String):e&&Array.isArray(e.message_ids)?e.message_ids.map(String):[]}var Ie=!1;async function ot(t){var h;let e=await fetch(`${tt}${t}${nt}`,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json","X-Suda-Csrf-Token":(h=U())!=null?h:""}});if(!e.ok)return[];let o=await e.json();return rt(o)}async function Se(){if(Ie||!_e())return;Ie=!0;let t=A();if(t)try{let e=await ot(t);if(!e.length)return;be({messageIds:e,token:t,docType:et})}catch{}}function Ee(){let t="inspector-id";document.addEventListener("DOMContentLoaded",()=>{let e=window.Babel;if(!e||!e.registerPlugin)return;let o=null,h=()=>{let p={},f=0;return document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach(g=>{let v=g.getAttribute("src");if(v){let L=v.split("?")[0],w=L.split("/").pop()||L;p[w]=w in p?"":L}else{f++;let L=f===1?"Inline Babel script":`Inline Babel script (${f})`;p[L]=g.getAttribute("data-filename")||`inline-${f-1}`}}),p};e.availablePlugins&&delete e.availablePlugins[t],e.registerPlugin(t,({types:p})=>({visitor:{JSXOpeningElement(f,g){let v=f.node;if(v.name&&v.name.type==="JSXMemberExpression")return;for(let y=0;y<v.attributes.length;y++){let P=v.attributes[y];if(P.type==="JSXAttribute"&&P.name&&P.name.name==="data-inspector-id")return}let L=g.file&&g.file.opts&&g.file.opts.filename||"?";o===null&&(o=h());let w=L.split("?")[0],C=w.split("/").pop()||w,T=o[L]||o[C]||w.replace(/^\/?[a-z][a-z0-9+.-]*:\/{1,2}[^/]+/i,"").replace(/^\/+/,"")||L,_=v.loc&&v.loc.start,R=_?_.line:0,i=_?_.column+1:0,u=v.name&&v.name.type==="JSXIdentifier"?v.name.name:T,b=`jsx:${T}:${u}:${R}:${i}`;v.attributes.push(p.jsxAttribute(p.jsxIdentifier("data-inspector-id"),p.stringLiteral(b)))}}}));let l="";try{let p=document.getElementById("__srcmap");if(p&&p.textContent){let f=JSON.parse(p.textContent),g=f==null?void 0:f.file;typeof g=="string"&&(l=g)}}catch{}document.querySelectorAll('script[type="text/babel"],script[type="text/jsx"]').forEach((p,f)=>{let g=p.getAttribute("data-plugins")||"";if(g.indexOf(t)<0&&p.setAttribute("data-plugins",g?`${g},${t}`:t),!p.hasAttribute("data-filename")){let v=l?`${l}#inline-${f}`:`inline-${f}`;p.setAttribute("data-filename",p.getAttribute("src")||v)}})})}var O={};G(O,{destroy:()=>ut,init:()=>X,version:()=>dt});var it=new Set(["https://comment.feishuapp.cn","https://comment.aiforce.cloud","https://comment.doubaoapps.com","https://comment.feishu.link","https://comment.feishuapp.com","https://comment.doubaowork.link","https://comment.doubao.link"]);function H(t,e){try{let o=new URL(t.src,document.URL);return!t.isConnected||t.hasAttribute("srcdoc")||!(e?o.origin===e:it.has(o.origin))||o.username||o.password?void 0:o}catch{return}}function x(){try{let t=window.__miaodaCommentIframeOrigin__;if(!t)return;let e=new URL(t);return e.protocol==="https:"&&!e.username&&!e.password&&e.origin===t?t:void 0}catch{return}}var ke="ccm-comment-bootstrap",st=x();function Ce(){return(t,e,o)=>{let h=H(t,st);return h?new Promise((l,p)=>{var C;let f=()=>{clearTimeout(w),window.removeEventListener("message",L),o.removeEventListener("abort",v)},g=T=>{f(),p(T)},v=()=>g(new Error("Comment session destroyed")),L=T=>{let _=T.data;if(T.source!==t.contentWindow||T.origin!==h.origin||(_==null?void 0:_.channel)!==ke||_.version!==1||_.type!=="waiting"||_.bootstrapSource===void 0)return;if(typeof _.bootstrapSource!="string"||!_.bootstrapSource.length||_.bootstrapSource.length>65536||typeof _.bootstrapVersion!="string"||!/^\d+\.\d+\.\d+(?:-[a-zA-Z0-9]+(?:\.[a-zA-Z0-9]+)*)?$/.test(_.bootstrapVersion)||_.bootstrapVersion.length>64||typeof _.buildId!="string"||!_.buildId.length||_.buildId.length>128){g(new Error("Invalid comment bootstrap payload"));return}f();let R=window,i=R.CCMCommentBootstrap,u=document.createElement("script");e&&(u.nonce=e),u.textContent=_.bootstrapSource;try{R.CCMCommentBootstrap=void 0,document.head.appendChild(u);let b=R.CCMCommentBootstrap;if(!b||typeof b.init!="function"||b.version!==_.bootstrapVersion||b.buildId!==_.buildId)throw new Error("Comment bootstrap blocked or version/buildId mismatch");l(b)}catch(b){R.CCMCommentBootstrap=i,p(b)}finally{u.remove()}},w=setTimeout(()=>g(new Error("Comment bootstrap announcement timed out")),15e3);if(window.addEventListener("message",L),o.addEventListener("abort",v,{once:!0}),o.aborted){v();return}(C=t.contentWindow)==null||C.postMessage({channel:ke,version:1,type:"request-bootstrap"},h.origin)}):Promise.reject(new Error("Untrusted comment iframe"))}}function Pe(t){let e;function o(){e==null||e.session.destroy()}function h(l){let{iframe:p}=l;if(!(p instanceof HTMLIFrameElement))throw new Error("A comment iframe is required");if((e==null?void 0:e.iframe)===p)return e.session;o();let f=new AbortController,g,v=new Promise((C,T)=>{let _=()=>{i(),C()},R=()=>{i(),T(new Error("Comment session destroyed"))},i=()=>{document.removeEventListener("DOMContentLoaded",_),f.signal.removeEventListener("abort",R)};f.signal.addEventListener("abort",R,{once:!0}),document.readyState==="loading"?document.addEventListener("DOMContentLoaded",_,{once:!0}):_()}).then(async()=>{if(f.signal.aborted)throw new Error("Comment session destroyed");let C=await t(l,f.signal);if(g=C,f.signal.aborted)throw C.destroy(),new Error("Comment session destroyed");return C.ready}),L=C=>{C.persisted||w.destroy()},w={ready:v,destroy(){f.abort(),g==null||g.destroy(),window.removeEventListener("pagehide",L),(e==null?void 0:e.session)===w&&(e=void 0)}};return e={iframe:p,session:w},window.addEventListener("pagehide",L),v.catch(()=>w.destroy()),w}return{init:h,destroy:o}}var at=document.currentScript instanceof HTMLScriptElement?document.currentScript.nonce:void 0,Te="__miaodaCommentRuntime__",Re=window,ct=Ce(),Le,J=(Le=Re[Te])!=null?Le:Pe(async(t,e)=>{let o=await ct(t.iframe,t.nonce,e);if(e.aborted)throw new Error("Comment session destroyed");return o.init(t)});Re[Te]=J;var dt="alpha.20261125112151";function X({iframe:t,nonce:e=at}){return J.init({iframe:t,nonce:e})}var ut=J.destroy;function Ae(){let t=()=>{let e=document.getElementById("miaoda-html-comment");if(e instanceof HTMLIFrameElement)try{X({iframe:e}).ready.catch(o=>{console.warn("[MiaodaComments] initialization failed",o)})}catch(o){console.warn("[MiaodaComments] initialization failed",o)}};document.readyState==="loading"?document.addEventListener("DOMContentLoaded",t,{once:!0}):t()}var ft=/^[MmLlHhVvCcSsQqTtAaZz0-9.,\- ]+$/,lt=/^app_[a-zA-Z0-9]+$/;function Me(t){return typeof t=="string"&&lt.test(t)?t:""}function pt(t,e){try{let o=new URL(String(t)),h=e?"https://accounts.doubao.com":"https://open.feishu.cn",l=e?"/authorize":"/open-apis/authen/v1/authorize";return o.protocol==="https:"&&!o.username&&!o.password&&o.origin===h&&o.pathname===l?o.href:""}catch{return""}}function mt(t){if(!t||typeof t!="object")return!1;let e=t;return[e.top,e.right,e.bottom,e.left].every(o=>typeof o=="number"&&Number.isFinite(o)&&o>=0)}function ht(t,e={}){var m,r,I,k;let o=H(t,e.trustedOrigin);if(!o)return()=>{};let h=(m=e.location)!=null?m:window.location,l=(r=e.fetch)!=null?r:window.fetch.bind(window),p=(I=e.navigate)!=null?I:(S=>window.location.assign(S)),f=Me((k=e.appId)!=null?k:window.appId),g=document.documentElement,v=g.style.getPropertyValue("overflow"),L=g.style.getPropertyPriority("overflow"),w=!1,C=!1,T=!1,_=!1,R=()=>{var S;(S=t.contentWindow)==null||S.postMessage({type:"ccm-share-init",pageUrl:h.href},o.origin)},i=S=>{S&&!w?(w=!0,g.style.setProperty("overflow","hidden")):!S&&w&&(w=!1,v?g.style.setProperty("overflow",v,L):g.style.removeProperty("overflow"))},u=async()=>{var s;if(C||!f)return;let S=h.hostname.toLowerCase(),E=S.endsWith(".doubao.link"),c=S.endsWith(".feishu.link");if(!(!E&&!c)){C=!0;try{let d=E?`${o.origin}/iframe/login?app_id=${encodeURIComponent(f)}&redirect_uri=${encodeURIComponent(h.href)}`:`/app/${encodeURIComponent(f)}/__runtime__/api/v1/account/login/url?acceptedPolicy=true&redirectURI=${encodeURIComponent(h.href)}`,a=await l(d,{credentials:"include",cache:"no-store"});if(!a.ok)throw new Error("LOGIN_URL_REQUEST_FAILED");let K=await a.json(),q=pt(K.status_code==="0"?(s=K.data)==null?void 0:s.loginURL:void 0,E);if(!q)throw new Error("INVALID_LOGIN_URL");p(q)}catch{C=!1}}},b=()=>{T||!f||(T=!0,p(`/app/${encodeURIComponent(f)}/runtime/page/logout?redirect=${encodeURIComponent(h.href)}`))},y=S=>{if(S.source!==t.contentWindow||S.origin!==o.origin)return;let E=S.data||{};if(E.version===1&&E.type==="ccm-share-login"){u();return}if(E.version===1&&E.type==="ccm-share-logout"){b();return}if(E.type==="ccm-share-ready"){R();return}if(E.type==="ccm-share-clip"){if(E.mode==="none")t.style.clipPath="none";else if(E.mode==="inset"&&mt(E.rect)){let{top:c,right:s,bottom:d,left:a}=E.rect;t.style.clipPath=`inset(${c}px ${s}px ${d}px ${a}px)`}else E.mode==="path"&&typeof E.path=="string"&&ft.test(E.path)&&(t.style.clipPath=`path("${E.path}")`);return}E.type==="ccm-share-scroll-lock"&&typeof E.locked=="boolean"&&i(E.locked)},P=()=>{_||(_=!0,t.removeEventListener("load",R),window.removeEventListener("message",y),window.removeEventListener("pagehide",n),i(!1))},n=S=>{S.persisted||P()};return t.addEventListener("load",R),window.addEventListener("message",y),window.addEventListener("pagehide",n),R(),P}function Be(t={}){let e=Me(window.appId),o=x();if(!e||!o)return()=>{};let h=!1,l=()=>{},p=()=>{if(h)return;let f=document.getElementById("miaoda-html-comment");f instanceof HTMLIFrameElement&&(l=ht(f,{...t,appId:e,trustedOrigin:o}))};return document.readyState==="loading"?document.addEventListener("DOMContentLoaded",p,{once:!0}):p(),()=>{h=!0,document.removeEventListener("DOMContentLoaded",p),l()}}var gt="alpha.20261125112151",vt="@lark-apaas/miaoda-coding-sdk";Ee();Be();se()&&(le(),ye());Se();Ae();return De(wt);})();
+</script><meta property="og:title" content="word-memo-4-split"><meta property="og:image" content="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/12.svg"><link rel="icon" href="https://lf3-static.bytednsdoc.com/obj/eden-cn/ylcylz_fsph_ryhs/ljhwZthlaukjlkulzlp/feisuda/avatar/12.svg"><script type="application/json" id="__srcmap">{"gen":"410d53cb","file":"index.html","entries":[]}</script>
+<meta charset="UTF-8" data-inspector-id="html:410d53cb:2">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-inspector-id="html:410d53cb:3">
+<title>初中单词词根串记 · 卡片4</title>
 <style>
 :root{
   --bg:#f4f6fb; --card:#fff; --ink:#1a2233; --sub:#6b7488; --line:#e6eaf2;
@@ -74,9 +305,15 @@ body{
 .derive-ph{font-size:13px;color:var(--sub)}
 .derive-pos{font-size:12px;color:var(--brand);background:var(--brand-soft);padding:2px 8px;border-radius:6px}
 .derive-mem{font-size:13.5px;color:var(--sub);margin:6px 0}
-.derive-ex{font-size:14px}
+.derive-evol{font-size:12.5px;color:var(--ink);background:var(--brand-soft);border-left:3px solid var(--brand);border-radius:0 8px 8px 0;padding:7px 10px;margin:6px 0;line-height:1.55}
+.derive-ex{font-size:14px;display:flex;align-items:flex-start;gap:6px;flex-wrap:wrap}
+.derive-ex .ex-sound{width:26px;height:26px;font-size:13px;margin-top:2px;flex:none}
+.derive-ex .ex-text{flex:1;min-width:0}
 .derive-ex .cn{color:var(--sub)}
-.derive-gram{font-size:12.5px;color:#8a93a8;margin-top:4px}
+.derive-gram{font-size:12.5px;color:#5b6478;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+.gram-row{display:flex;align-items:flex-start;gap:6px;line-height:1.55}
+.gram-tag{flex:none;background:var(--brand-soft);color:var(--brand);font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-top:1px;white-space:nowrap}
+.gram-txt{flex:1;min-width:0;overflow-wrap:break-word;word-break:normal}
 .derive-actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
 .practice-link{border:none;background:var(--root-soft);color:var(--root);font-size:13px;font-weight:600;padding:7px 14px;border-radius:9px;cursor:pointer}
 .practice-link:active{opacity:.85}
@@ -139,70 +376,70 @@ body{
 }
 </style>
 </head>
-<body>
-<div class="wrap">
+<body data-inspector-id="html:410d53cb:4">
+<div class="wrap" data-inspector-id="html:410d53cb:5">
 
-  <div class="top">
-    <h1>📖 初中单词串记 · 卡片三</h1>
-    <span class="count" id="countLabel"></span>
+  <div class="top" data-inspector-id="html:410d53cb:6">
+    <h1 data-inspector-id="html:410d53cb:7">📖 初中单词串记 · 卡片4</h1>
+    <span class="count" id="countLabel" data-inspector-id="html:410d53cb:8"></span>
   </div>
 
-  <div class="tabs">
-    <button id="tabLearn" class="active">学习模式</button>
-    <button id="tabQuiz">默写模式</button>
+  <div class="tabs" data-inspector-id="html:410d53cb:9">
+    <button id="tabLearn" class="active" data-inspector-id="html:410d53cb:10">学习模式</button>
+    <button id="tabQuiz" data-inspector-id="html:410d53cb:11">默写模式</button>
   </div>
 
-  <div class="range" id="rangeBar" style="display:none">
-    <button data-range="all" class="active">全部</button>
-    <button data-range="main">只主词</button>
-    <button data-range="derive">只派生词</button>
+  <div class="range" id="rangeBar" style="display:none" data-inspector-id="html:410d53cb:12">
+    <button data-range="all" class="active" data-inspector-id="html:410d53cb:13">全部</button>
+    <button data-range="main" data-inspector-id="html:410d53cb:14">只主词</button>
+    <button data-range="derive" data-inspector-id="html:410d53cb:15">只派生词</button>
   </div>
 
-  <div class="progress"><i id="progBar"></i></div>
+  <div class="progress" data-inspector-id="html:410d53cb:16"><i id="progBar" data-inspector-id="html:410d53cb:17"></i></div>
 
-  <div class="card">
+  <div class="card" data-inspector-id="html:410d53cb:18">
     <!-- 学习视图 -->
-    <div id="learnView">
-      <div class="word-head">
-        <div class="word" id="wordEn"></div>
-        <div class="phonetic" id="wordPhon"></div>
-        <button class="sound-btn" id="mainSoundBtn" aria-label="播放发音">🔊</button>
-        <div class="pos" id="wordPos"></div>
+    <div id="learnView" data-inspector-id="html:410d53cb:19">
+      <div class="word-head" data-inspector-id="html:410d53cb:20">
+        <div class="word" id="wordEn" data-inspector-id="html:410d53cb:21"></div>
+        <div class="phonetic" id="wordPhon" data-inspector-id="html:410d53cb:22"></div>
+        <button class="sound-btn" id="mainSoundBtn" aria-label="播放发音" data-inspector-id="html:410d53cb:23">🔊</button>
+        <div class="pos" id="wordPos" data-inspector-id="html:410d53cb:24"></div>
       </div>
-      <div class="zh" id="wordZh"></div>
+      <div class="zh" id="wordZh" data-inspector-id="html:410d53cb:25"></div>
 
-      <button class="reveal" id="revealBtn">展开词根助记</button>
-      <div class="memo" id="memoBox"></div>
+      <button class="reveal" id="revealBtn" data-inspector-id="html:410d53cb:26">展开词根助记</button>
+      <div class="memo" id="memoBox" data-inspector-id="html:410d53cb:27"></div>
     </div>
 
     <!-- 默写视图 -->
-    <div class="quiz" id="quizView">
-      <span class="quiz-tag" id="quizTag"></span>
-      <div class="quiz-hint" id="quizZh"></div>
-      <div class="quiz-mem" id="quizMem"></div>
-      <button class="sound-btn wide" id="quizSoundBtn">🔊 听发音</button>
-      <input class="answer" id="answerInput" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" spellcheck="false">
-      <div class="msg" id="msgBox"></div>
+    <div class="quiz" id="quizView" data-inspector-id="html:410d53cb:28">
+      <span class="quiz-tag" id="quizTag" data-inspector-id="html:410d53cb:29"></span>
+      <div class="quiz-hint" id="quizZh" data-inspector-id="html:410d53cb:30"></div>
+      <div class="quiz-mem" id="quizMem" data-inspector-id="html:410d53cb:31"></div>
+      <button class="sound-btn wide" id="quizSoundBtn" data-inspector-id="html:410d53cb:32">🔊 听发音</button>
+      <input class="answer" id="answerInput" placeholder="输入英文单词" autocomplete="off" autocapitalize="off" spellcheck="false" data-inspector-id="html:410d53cb:33">
+      <div class="msg" id="msgBox" data-inspector-id="html:410d53cb:34"></div>
     </div>
 
-    <div class="actions">
-      <button class="btn-ghost" id="prevBtn">上一题</button>
-      <button class="btn-primary" id="mainBtn">提交</button>
-      <button class="btn-warn" id="skipBtn">跳过</button>
+    <div class="actions" data-inspector-id="html:410d53cb:35">
+      <button class="btn-ghost" id="prevBtn" data-inspector-id="html:410d53cb:36">上一题</button>
+      <button class="btn-primary" id="mainBtn" data-inspector-id="html:410d53cb:37">提交</button>
+      <button class="btn-warn" id="skipBtn" data-inspector-id="html:410d53cb:38">跳过</button>
     </div>
 
-    <div class="stats">
-      <span>✅ 对 <b id="statRight">0</b></span>
-      <span>❌ 错 <b id="statWrong">0</b></span>
-      <span>📕 错题 <b id="statErr">0</b></span>
+    <div class="stats" data-inspector-id="html:410d53cb:39">
+      <span data-inspector-id="html:410d53cb:40">✅ 对 <b id="statRight" data-inspector-id="html:410d53cb:41">0</b></span>
+      <span data-inspector-id="html:410d53cb:42">❌ 错 <b id="statWrong" data-inspector-id="html:410d53cb:43">0</b></span>
+      <span data-inspector-id="html:410d53cb:44">📕 错题 <b id="statErr" data-inspector-id="html:410d53cb:45">0</b></span>
     </div>
   </div>
 
-  <div class="done" id="doneView">
-    <div class="emoji">🎉</div>
-    <h3>本组练习完成！</h3>
-    <p id="doneStat"></p>
-    <button id="restartBtn">再来一遍</button>
+  <div class="done" id="doneView" data-inspector-id="html:410d53cb:46">
+    <div class="emoji" data-inspector-id="html:410d53cb:47">🎉</div>
+    <h3 data-inspector-id="html:410d53cb:48">本组练习完成！</h3>
+    <p id="doneStat" data-inspector-id="html:410d53cb:49"></p>
+    <button id="restartBtn" data-inspector-id="html:410d53cb:50">再来一遍</button>
   </div>
 
 </div>
@@ -211,189 +448,674 @@ body{
 /* ============ 词库 ============ */
 const wordList = [
   {
-    en:"blind", phonetic:"/blaɪnd/", pos:"adj./v.", zh:"瞎的；盲目的；使失明",
-    origin:"blind（=看不见的），古英语原生词，与“光”相对",
-    evolution:"原生词，本义“无光的、看不见的”，引申为盲目、视而不见、使失去判断。",
-    group:[
-      {w:"blind", ph:"/blaɪnd/", pos:"adj./v.", mem:"本义看不见 → 盲的、盲目的", ex:"The blind man walks with a stick.", cn:"那位盲人拄着拐杖走路。", gram:"主语 The blind man；谓语 walks；with a stick 方式状语。"},
-      {w:"blindly", ph:"/ˈblaɪndli/", pos:"adv.", mem:"blind + -ly 副词后缀 → 盲目地", ex:"Don't follow him blindly.", cn:"别盲目跟着他。", gram:"祈使句；谓语 follow；宾语 him；blindly 方式状语。"},
-      {w:"blindness", ph:"/ˈblaɪndnəs/", pos:"n.", mem:"blind + -ness 名词后缀 → 失明、盲目", ex:"He lost his sight and suffered blindness.", cn:"他失去视力，陷入失明。", gram:"主语 He；谓语 lost；宾语 his sight；and 连接并列谓语 suffered。"}
+    "en": "cause",
+    "phonetic": "/kɔːz/",
+    "pos": "n./v.",
+    "zh": "原因；事业；引起",
+    "origin": "caus（=原因，拉丁语 causa）",
+    "evolution": "拉丁语 causa 指原因、诉讼；作名词是“原因、事业”，作动词是“引起、导致”。",
+    "group": [
+      {
+        "w": "cause",
+        "ph": "/kɔːz/",
+        "pos": "n./v.",
+        "mem": "caus 原因 → 名词原因，动词引起",
+        "ex": "Smoking can cause disease.",
+        "cn": "吸烟会引起疾病。",
+        "gram": "句子类型：动词短语（动宾搭配，非完整句子，动词原形开头）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：动宾短语：动词 + 宾语（+ 状语）\n成分：主语 Smoking；情态 can + cause；宾语 disease。\n动词变形：拉丁语 causa 指原因、诉讼；作名词是“原因、事业”，作动词是“引起、导致”。\n提示：例句：Smoking can cause disease.（吸烟会引起疾病。）；要点：caus 原因 → 名词原因，动词引起",
+        "evol": "拉丁语 causa 指原因、诉讼；作名词是“原因、事业”，作动词是“引起、导致”。"
+      },
+      {
+        "w": "because",
+        "ph": "/bɪˈkɒz/",
+        "pos": "conj.",
+        "mem": "be- + cause 由于原因 → 因为",
+        "ex": "I stayed home because I was tired.",
+        "cn": "我待在家里，因为我累了。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主句 I stayed home；because 引导原因状语从句。\n动词变形：be- + cause 由于原因 → 因为。\n提示：例句：I stayed home because I was tired.（我待在家里，因为我累了。）；要点：be- + cause 由于原因 → 因为",
+        "evol": "be- + cause 由于原因 → 因为。"
+      },
+      {
+        "w": "causal",
+        "ph": "/ˈkɔːzl/",
+        "pos": "adj.",
+        "mem": "caus 原因 + -al → 因果的",
+        "ex": "There is a causal link.",
+        "cn": "存在因果联系。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 There；系动词 is；表语 a causal link。\n动词变形：caus 原因 + -al → 因果的。\n提示：例句：There is a causal link.（存在因果联系。）；要点：caus 原因 + -al → 因果的",
+        "evol": "caus 原因 + -al → 因果的。"
+      }
     ],
-    chain:"blind 看不见光，blindly 不看清就跟，blindness 看不见的状态。"
+    "chain": "cause 是原因，because 就是“因为这个原因”，causal 是因果的。"
   },
   {
-    en:"blood", phonetic:"/blʌd/", pos:"n.", zh:"血；血液；血统",
-    origin:"blōd（=血），日耳曼语原生词",
-    evolution:"原生词，本义血液；与动词 bleed 同源，靠元音长短区分名词与动词。",
-    group:[
-      {w:"blood", ph:"/blʌd/", pos:"n.", mem:"名词：血；词尾浊音 /d/", ex:"He gave blood at the hospital.", cn:"他在医院献了血。", gram:"主语 He；谓语 gave；宾语 blood；at the hospital 地点状语。"},
-      {w:"bleed", ph:"/bliːd/", pos:"v.", mem:"blood 的动词形式，元音拉长 → 流血", ex:"His nose began to bleed.", cn:"他的鼻子开始流血。", gram:"主语 His nose；谓语 began；to bleed 不定式作宾语。"},
-      {w:"bloody", ph:"/ˈblʌdi/", pos:"adj.", mem:"blood + -y 形容词后缀 → 血淋淋的", ex:"It was a bloody fight.", cn:"那是一场血腥的打斗。", gram:"主语 It；系动词 was；表语 a bloody fight。"}
+    "en": "ceiling",
+    "phonetic": "/ˈsiːlɪŋ/",
+    "pos": "n.",
+    "zh": "天花板；上限",
+    "origin": "ceil（=装顶板，拉丁语 caelum 天空）+ -ing",
+    "evolution": "原指给房间装上顶板，引申为天花板，再引申价格、数量的最高上限。",
+    "group": [
+      {
+        "w": "ceiling",
+        "ph": "/ˈsiːlɪŋ/",
+        "pos": "n.",
+        "mem": "头顶的顶板 → 天花板、上限",
+        "ex": "The lamp hangs from the ceiling.",
+        "cn": "灯挂在天花板上。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The lamp；谓语 hangs；from the ceiling 地点状语。\n动词变形：ceil（=装顶板，拉丁语 caelum 天空）+ -ing。\n提示：例句：The lamp hangs from the ceiling.（灯挂在天花板上。）；要点：头顶的顶板 → 天花板、上限",
+        "evol": "ceil（=装顶板，拉丁语 caelum 天空）+ -ing。"
+      },
+      {
+        "w": "ceil",
+        "ph": "/siːl/",
+        "pos": "v.",
+        "mem": "给……装天花板",
+        "ex": "They ceiled the room.",
+        "cn": "他们给房间装了顶板。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 They；谓语 ceiled；宾语 the room。\n动词变形：给……装天花板。\n提示：例句：They ceiled the room.（他们给房间装了顶板。）；要点：给……装天花板",
+        "evol": "给……装天花板。"
+      }
     ],
-    chain:"blood 是血，bleed 是流血，bloody 是带血的。"
+    "chain": "ceiling 是头顶的“天”板，也指不能超过的上限。"
   },
   {
-    en:"boss", phonetic:"/bɒs/ · /bɔːs/", pos:"n./v.", zh:"老板；上司；指挥",
-    origin:"baas（=主人、师傅），荷兰语借词",
-    evolution:"由荷兰移民带入美式英语，原指工头、师傅，后泛指上司、负责人。",
-    group:[
-      {w:"boss", ph:"/bɒs/", pos:"n./v.", mem:"荷兰语 baas 主人 → 老板、上司", ex:"My boss asked me to stay late.", cn:"我老板让我加班。", gram:"主语 My boss；谓语 asked；宾语 me；to stay late 宾补。"},
-      {w:"bossy", ph:"/ˈbɒsi/", pos:"adj.", mem:"boss + -y → 像老板一样爱指挥的", ex:"She is a bossy sister.", cn:"她是个爱管人的姐姐。", gram:"主语 She；系动词 is；表语 a bossy sister。"}
+    "en": "celebrate",
+    "phonetic": "/ˈselɪbreɪt/",
+    "pos": "v.",
+    "zh": "庆祝；颂扬",
+    "origin": "celebr（=众多、著名，拉丁语 celeber）+ -ate",
+    "evolution": "本义聚众举行仪式，引申为庆祝、赞扬。",
+    "group": [
+      {
+        "w": "celebrate",
+        "ph": "/ˈselɪbreɪt/",
+        "pos": "v.",
+        "mem": "聚众仪式 → 庆祝",
+        "ex": "We celebrate his birthday.",
+        "cn": "我们庆祝他的生日。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 We；谓语 celebrate；宾语 his birthday。\n动词变形：celebr（=众多、著名，拉丁语 celeber）+ -ate。\n提示：例句：We celebrate his birthday.（我们庆祝他的生日。）；要点：聚众仪式 → 庆祝",
+        "evol": "celebr（=众多、著名，拉丁语 celeber）+ -ate。"
+      },
+      {
+        "w": "celebration",
+        "ph": "/ˌselɪˈbreɪʃn/",
+        "pos": "n.",
+        "mem": "celebrate + -ion 名词 → 庆典",
+        "ex": "The celebration starts at seven.",
+        "cn": "庆典七点开始。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The celebration；谓语 starts；at seven 时间状语。\n动词变形：celebrate + -ion 名词 → 庆典。【-ion 名词后缀】（动词→名词，表动作/结果）。\n提示：例句：The celebration starts at seven.（庆典七点开始。）；要点：celebrate + -ion 名词 → 庆典",
+        "evol": "celebrate + -ion 名词 → 庆典。【-ion 名词后缀】（动词→名词，表动作/结果）。"
+      },
+      {
+        "w": "celebrity",
+        "ph": "/səˈlebrəti/",
+        "pos": "n.",
+        "mem": "celebr 著名 + -ity → 名人",
+        "ex": "He is a TV celebrity.",
+        "cn": "他是一位电视名人。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 He；系动词 is；表语 a TV celebrity。\n动词变形：celebr 著名 + -ity → 名人。【-ity 名词后缀】（形容词→名词，表性质/状态）。\n提示：例句：He is a TV celebrity.（他是一位电视名人。）；要点：celebr 著名 + -ity → 名人",
+        "evol": "celebr 著名 + -ity → 名人。【-ity 名词后缀】（形容词→名词，表性质/状态）。"
+      }
     ],
-    chain:"boss 是老板，bossy 是爱发号施令的。"
+    "chain": "celebrate 庆祝，celebration 庆典，celebrity 是被众人熟知的名人。"
   },
   {
-    en:"brain", phonetic:"/breɪn/", pos:"n.", zh:"大脑；头脑；智力",
-    origin:"brægen（=脑），古英语原生词",
-    evolution:"原生词，本义脑髓，引申头脑、智力、聪明人。",
-    group:[
-      {w:"brain", ph:"/breɪn/", pos:"n.", mem:"本义脑髓 → 头脑、智力", ex:"The brain needs enough sleep.", cn:"大脑需要充足的睡眠。", gram:"主语 The brain；谓语 needs；宾语 enough sleep。"},
-      {w:"brainy", ph:"/ˈbreɪni/", pos:"adj.", mem:"brain + -y → 脑子好使的", ex:"He is the brainy one in class.", cn:"他是班里最聪明的那个。", gram:"主语 He；系动词 is；表语 the brainy one；in class 后置定语。"},
-      {w:"brainstorm", ph:"/ˈbreɪnstɔːm/", pos:"n./v.", mem:"brain 脑 + storm 风暴 → 头脑风暴", ex:"We brainstorm ideas together.", cn:"我们一起头脑风暴。", gram:"主语 We；谓语 brainstorm；宾语 ideas；together 状语。"}
+    "en": "cell",
+    "phonetic": "/sel/",
+    "pos": "n.",
+    "zh": "细胞；小房间；电池",
+    "origin": "cella（=小室，拉丁语）",
+    "evolution": "本义小隔间、储藏室；生物学指细胞，物理指电池的单个单元。",
+    "group": [
+      {
+        "w": "cell",
+        "ph": "/sel/",
+        "pos": "n.",
+        "mem": "小室 → 细胞、电池单元",
+        "ex": "A cell is the basic unit of life.",
+        "cn": "细胞是生命的基本单位。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 A cell；系动词 is；表语 the basic unit of life。\n动词变形：本义小隔间、储藏室；生物学指细胞，物理指电池的单个单元。\n提示：例句：A cell is the basic unit of life.（细胞是生命的基本单位。）；要点：小室 → 细胞、电池单元",
+        "evol": "本义小隔间、储藏室；生物学指细胞，物理指电池的单个单元。"
+      },
+      {
+        "w": "cellar",
+        "ph": "/ˈselə(r)/",
+        "pos": "n.",
+        "mem": "cell 小室 + -ar 处所 → 地窖",
+        "ex": "The wine is kept in the cellar.",
+        "cn": "酒存放在地窖里。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 The wine；谓语 is kept；in the cellar 地点状语。\n动词变形：cell 小室 + -ar 处所 → 地窖。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。\n提示：例句：The wine is kept in the cellar.（酒存放在地窖里。）；要点：cell 小室 + -ar 处所 → 地窖",
+        "evol": "cell 小室 + -ar 处所 → 地窖。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。"
+      },
+      {
+        "w": "cellular",
+        "ph": "/ˈseljələ(r)/",
+        "pos": "adj.",
+        "mem": "cell 细胞 + -ular → 细胞的",
+        "ex": "cellular phones",
+        "cn": "手机（蜂窝电话）",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：形容词短语，修饰 phones。\n动词变形：cell 细胞 + -ular → 细胞的。\n提示：例句：cellular phones（手机（蜂窝电话））；要点：cell 细胞 + -ular → 细胞的",
+        "evol": "cell 细胞 + -ular → 细胞的。"
+      }
     ],
-    chain:"brain 是脑子，brainy 是脑子好使，brainstorm 是让脑子一起刮风暴。"
+    "chain": "cell 是小室，cellar 是地下小室，细胞也是一个个小室。"
   },
   {
-    en:"breath", phonetic:"/breθ/", pos:"n.", zh:"呼吸；气息；一口气",
-    origin:"brǣþ（=气息），古英语原生词",
-    evolution:"名词词尾为清辅音 /θ/、元音短；对应动词 breathe 词尾浊化为 /ð/、元音拉长。",
-    group:[
-      {w:"breath", ph:"/breθ/", pos:"n.", mem:"名词：气息，词尾清音 /θ/", ex:"Take a deep breath.", cn:"深呼吸。", gram:"祈使句；谓语 Take；宾语 a deep breath。"},
-      {w:"breathe", ph:"/briːð/", pos:"v.", mem:"名词变动词，元音拉长、词尾浊化 /ð/", ex:"Breathe slowly and relax.", cn:"慢慢呼吸，放松。", gram:"祈使句；谓语 Breathe；slowly 方式状语；and 连接 relax。"},
-      {w:"breathless", ph:"/ˈbreθləs/", pos:"adj.", mem:"breath + -less 无 → 喘不上气的", ex:"He was breathless after the run.", cn:"跑完他喘不过气。", gram:"主语 He；系动词 was；表语 breathless；after the run 时间状语。"}
+    "en": "cellar",
+    "phonetic": "/ˈselə(r)/",
+    "pos": "n.",
+    "zh": "地窖；地下室",
+    "origin": "cell（小室）+ -ar（表处所）",
+    "evolution": "由拉丁语 cella 小室派生，指地下储藏、藏酒的房间。",
+    "group": [
+      {
+        "w": "cellar",
+        "ph": "/ˈselə(r)/",
+        "pos": "n.",
+        "mem": "cell 小室 + -ar → 地下小室",
+        "ex": "They store potatoes in the cellar.",
+        "cn": "他们把土豆储存在地窖。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 They；谓语 store；宾语 potatoes；in the cellar 地点状语。\n动词变形：cell（小室）+ -ar（表处所）。\n提示：例句：They store potatoes in the cellar.（他们把土豆储存在地窖。）；要点：cell 小室 + -ar → 地下小室",
+        "evol": "cell（小室）+ -ar（表处所）。"
+      },
+      {
+        "w": "cell",
+        "ph": "/sel/",
+        "pos": "n.",
+        "mem": "小室、细胞",
+        "ex": "a prison cell",
+        "cn": "一间牢房",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：名词短语。\n动词变形：小室、细胞。\n提示：例句：a prison cell（一间牢房）；要点：小室、细胞",
+        "evol": "小室、细胞。"
+      }
     ],
-    chain:"名词 breath 短而清，动词 breathe 长而浊，breathless 是气都不够用。"
+    "chain": "cell 是小室，cellar 就是藏东西的地下小室。"
   },
   {
-    en:"bridge", phonetic:"/brɪdʒ/", pos:"n./v.", zh:"桥；桥梁；架桥；弥合",
-    origin:"brycg（=桥），古英语原生词，与 ridge（脊）同源",
-    evolution:"本义“隆起的通道”，架在水面或障碍之上，引申为连接、弥合分歧。",
-    group:[
-      {w:"bridge", ph:"/brɪdʒ/", pos:"n./v.", mem:"隆起的通道 → 桥；动词：弥合", ex:"They built a bridge over the river.", cn:"他们在河上建了一座桥。", gram:"主语 They；谓语 built；宾语 a bridge；over the river 后置定语。"},
-      {w:"bridge the gap", ph:"/brɪdʒ ðə ɡæp/", pos:"phr.", mem:"bridge 架桥 + gap 缺口 → 弥合差距", ex:"Music can bridge the gap between cultures.", cn:"音乐能弥合文化间的差距。", gram:"主语 Music；情态 can + bridge；宾语 the gap；between cultures 后置定语。"},
-      {w:"ridge", ph:"/rɪdʒ/", pos:"n.", mem:"与 bridge 同源，隆起的脊背 → 山脊", ex:"We climbed along the ridge.", cn:"我们沿着山脊往上爬。", gram:"主语 We；谓语 climbed；along the ridge 路径状语。"}
+    "en": "cent",
+    "phonetic": "/sent/",
+    "pos": "n.",
+    "zh": "分（货币）；百",
+    "origin": "centum（=百，拉丁语）",
+    "evolution": "拉丁语“百”；货币上指一元的百分之一，即“分”；也用于 percent。",
+    "group": [
+      {
+        "w": "cent",
+        "ph": "/sent/",
+        "pos": "n.",
+        "mem": "百 → 百分之一元 → 分币",
+        "ex": "The candy costs fifty cents.",
+        "cn": "这颗糖五十美分。",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：主语 The candy；谓语 costs；宾语 fifty cents。\n动词变形：也用于 percent。\n提示：例句：The candy costs fifty cents.（这颗糖五十美分。）；要点：百 → 百分之一元 → 分币",
+        "evol": "也用于 percent。"
+      },
+      {
+        "w": "percent",
+        "ph": "/pəˈsent/",
+        "pos": "adv.",
+        "mem": "per 每 + cent 百 → 百分之……",
+        "ex": "Sixty percent of students agree.",
+        "cn": "百分之六十的学生同意。",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：主语 Sixty percent of students；谓语 agree。\n动词变形：per 每 + cent 百 → 百分之……。\n提示：例句：Sixty percent of students agree.（百分之六十的学生同意。）；要点：per 每 + cent 百 → 百分之……",
+        "evol": "per 每 + cent 百 → 百分之……。"
+      },
+      {
+        "w": "century",
+        "ph": "/ˈsentʃəri/",
+        "pos": "n.",
+        "mem": "cent 百 + -ury → 一百年",
+        "ex": "the twenty-first century",
+        "cn": "二十一世纪",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：名词短语。\n动词变形：cent 百 + -ury → 一百年。\n提示：例句：the twenty-first century（二十一世纪）；要点：cent 百 + -ury → 一百年",
+        "evol": "cent 百 + -ury → 一百年。"
+      }
     ],
-    chain:"bridge 是架起来的通道，ridge 是隆起的脊背，同源一家人。"
+    "chain": "cent 是百，percent 是每一百里占多少，century 是一百年。"
   },
   {
-    en:"bright", phonetic:"/braɪt/", pos:"adj.", zh:"明亮的；鲜艳的；聪明的",
-    origin:"beorht（=闪耀的），古英语原生词",
-    evolution:"本义发光闪亮，引申色彩鲜艳、头脑聪明、前景乐观。",
-    group:[
-      {w:"bright", ph:"/braɪt/", pos:"adj.", mem:"本义发亮 → 明亮、鲜艳、聪明", ex:"The room is bright and clean.", cn:"房间明亮又干净。", gram:"主语 The room；系动词 is；并列表语 bright and clean。"},
-      {w:"brightly", ph:"/ˈbraɪtli/", pos:"adv.", mem:"bright + -ly → 明亮地", ex:"The stars shine brightly.", cn:"星星明亮地闪烁。", gram:"主语 The stars；谓语 shine；brightly 方式状语。"},
-      {w:"brightness", ph:"/ˈbraɪtnəs/", pos:"n.", mem:"bright + -ness → 亮度", ex:"Turn down the brightness.", cn:"把亮度调低。", gram:"祈使句；谓语 Turn down；宾语 the brightness。"}
+    "en": "century",
+    "phonetic": "/ˈsentʃəri/",
+    "pos": "n.",
+    "zh": "世纪；百年",
+    "origin": "cent（百）+ -ury（名词后缀）",
+    "evolution": "一百个年头构成一个世纪。",
+    "group": [
+      {
+        "w": "century",
+        "ph": "/ˈsentʃəri/",
+        "pos": "n.",
+        "mem": "cent 百 → 一百年 = 一世纪",
+        "ex": "The castle is five centuries old.",
+        "cn": "这座城堡有五个世纪历史。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 The castle；系动词 is；表语 five centuries old。\n动词变形：cent（百）+ -ury（名词后缀）。\n提示：例句：The castle is five centuries old.（这座城堡有五个世纪历史。）；要点：cent 百 → 一百年 = 一世纪",
+        "evol": "cent（百）+ -ury（名词后缀）。"
+      },
+      {
+        "w": "cent",
+        "ph": "/sent/",
+        "pos": "n.",
+        "mem": "百；分币",
+        "ex": "a hundred cents",
+        "cn": "一百美分",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：名词短语。\n动词变形：百；分币。\n提示：例句：a hundred cents（一百美分）；要点：百；分币",
+        "evol": "百；分币。"
+      },
+      {
+        "w": "centennial",
+        "ph": "/senˈtenɪəl/",
+        "pos": "n./adj.",
+        "mem": "cent 百 + enn 年 + -ial → 百年纪念",
+        "ex": "the centennial celebration",
+        "cn": "百年庆典",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：形容词短语修饰 celebration。\n动词变形：cent 百 + enn 年 + -ial → 百年纪念。【-ial 形容词后缀】（名词→形容词，……的）。\n提示：例句：the centennial celebration（百年庆典）；要点：cent 百 + enn 年 + -ial → 百年纪念",
+        "evol": "cent 百 + enn 年 + -ial → 百年纪念。【-ial 形容词后缀】（名词→形容词，……的）。"
+      }
     ],
-    chain:"光 bright 亮，脑子 bright 灵，brightness 就是亮度。"
+    "chain": "cent 是百，century 是一百年，centennial 是百年纪念。"
   },
   {
-    en:"brush", phonetic:"/brʌʃ/", pos:"n./v.", zh:"刷子；画笔；刷；轻擦",
-    origin:"brosse（=刷子），古法语借词",
-    evolution:"诺曼借词，指毛刷；动词义刷、拂过、轻轻擦过。",
-    group:[
-      {w:"brush", ph:"/brʌʃ/", pos:"n./v.", mem:"毛刷 → 刷、拂过", ex:"Brush your teeth twice a day.", cn:"每天刷两次牙。", gram:"祈使句；谓语 Brush；宾语 your teeth；twice a day 频度状语。"},
-      {w:"toothbrush", ph:"/ˈtuːθbrʌʃ/", pos:"n.", mem:"tooth 牙 + brush 刷 → 牙刷", ex:"I need a new toothbrush.", cn:"我需要一把新牙刷。", gram:"主语 I；谓语 need；宾语 a new toothbrush。"},
-      {w:"paintbrush", ph:"/ˈpeɪntbrʌʃ/", pos:"n.", mem:"paint 颜料 + brush 刷 → 画笔", ex:"He cleaned his paintbrush.", cn:"他把画笔洗干净了。", gram:"主语 He；谓语 cleaned；宾语 his paintbrush。"}
+    "en": "certain",
+    "phonetic": "/ˈsɜːtn/",
+    "pos": "adj.",
+    "zh": "确定的；某一；必然的",
+    "origin": "cert（=确定，拉丁语 certus）+ -ain",
+    "evolution": "cert 确定 + 形容词后缀；指确定无疑，也指未明说的“某一个”。",
+    "group": [
+      {
+        "w": "certain",
+        "ph": "/ˈsɜːtn/",
+        "pos": "adj.",
+        "mem": "cert 确定 → 确定的、某一",
+        "ex": "I am certain of the answer.",
+        "cn": "我对答案有把握。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 I；系动词 am；表语 certain；of the answer 对象状语。\n动词变形：cert（=确定，拉丁语 certus）+ -ain。\n提示：例句：I am certain of the answer.（我对答案有把握。）；要点：cert 确定 → 确定的、某一",
+        "evol": "cert（=确定，拉丁语 certus）+ -ain。"
+      },
+      {
+        "w": "certainly",
+        "ph": "/ˈsɜːtnli/",
+        "pos": "adv.",
+        "mem": "certain + -ly → 当然、肯定",
+        "ex": "I will certainly come.",
+        "cn": "我一定会来。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般将来时：will/shall + 动词原形\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 I；谓语 will come；certainly 状语。\n动词变形：certain + -ly → 当然、肯定。\n提示：例句：I will certainly come.（我一定会来。）；要点：certain + -ly → 当然、肯定",
+        "evol": "certain + -ly → 当然、肯定。"
+      },
+      {
+        "w": "certainty",
+        "ph": "/ˈsɜːtnti/",
+        "pos": "n.",
+        "mem": "certain + -ty → 确定的事",
+        "ex": "There is no certainty.",
+        "cn": "没有什么是确定的。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：There be 句型；主语 no certainty。\n动词变形：certain + -ty → 确定的事。【-ty 名词后缀】（形容词→名词，表性质/状态）。\n提示：例句：There is no certainty.（没有什么是确定的。）；要点：certain + -ty → 确定的事",
+        "evol": "certain + -ty → 确定的事。【-ty 名词后缀】（形容词→名词，表性质/状态）。"
+      }
     ],
-    chain:"brush 一把刷子，刷牙是 toothbrush，画画是 paintbrush。"
+    "chain": "cert 是确定，certain 确定的，certainly 当然，certainty 确定。"
   },
   {
-    en:"building", phonetic:"/ˈbɪldɪŋ/", pos:"n.", zh:"建筑物；楼房",
-    origin:"build（=建造）+ -ing（名词后缀，表产物）",
-    evolution:"build 加 -ing 转指“被建造出来的东西”，即建筑、楼房。",
-    group:[
-      {w:"building", ph:"/ˈbɪldɪŋ/", pos:"n.", mem:"build 建造 + -ing → 建成的楼", ex:"That building has twenty floors.", cn:"那栋楼有二十层。", gram:"主语 That building；谓语 has；宾语 twenty floors。"},
-      {w:"build", ph:"/bɪld/", pos:"v.", mem:"动词：建造，不规则变化 built", ex:"They build houses here.", cn:"他们在这里盖房子。", gram:"主语 They；谓语 build；宾语 houses；here 地点状语。"},
-      {w:"builder", ph:"/ˈbɪldə(r)/", pos:"n.", mem:"build + -er 表人 → 建筑工人", ex:"The builder checked the wall.", cn:"建筑工人检查了墙面。", gram:"主语 The builder；谓语 checked；宾语 the wall。"}
+    "en": "chairman",
+    "phonetic": "/ˈtʃeəmən/",
+    "pos": "n.",
+    "zh": "主席；会长；董事长",
+    "origin": "chair（椅子、主席位）+ man（人）",
+    "evolution": "坐主位的人 → 主席、会长；中性说法也用 chairperson。",
+    "group": [
+      {
+        "w": "chairman",
+        "ph": "/ˈtʃeəmən/",
+        "pos": "n.",
+        "mem": "chair 主席位 + man 人 → 主席",
+        "ex": "He is the chairman of the club.",
+        "cn": "他是俱乐部主席。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 He；系动词 is；表语 the chairman；of the club 后置定语。\n动词变形：chair（椅子、主席位）+ man（人）。\n提示：例句：He is the chairman of the club.（他是俱乐部主席。）；要点：chair 主席位 + man 人 → 主席",
+        "evol": "chair（椅子、主席位）+ man（人）。"
+      },
+      {
+        "w": "chair",
+        "ph": "/tʃeə(r)/",
+        "pos": "n.",
+        "mem": "椅子；主席的位子",
+        "ex": "Sit on the chair.",
+        "cn": "坐在椅子上。",
+        "gram": "句子类型：动词短语（动宾搭配，非完整句子，动词原形开头）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：动宾短语：动词 + 宾语（+ 状语）\n成分：祈使句；谓语 Sit；on the chair 地点状语。\n动词变形：椅子；主席的位子。\n提示：例句：Sit on the chair.（坐在椅子上。）；要点：椅子；主席的位子",
+        "evol": "椅子；主席的位子。"
+      },
+      {
+        "w": "chairperson",
+        "ph": "/ˈtʃeəpɜːsn/",
+        "pos": "n.",
+        "mem": "chair + person → 主席（中性）",
+        "ex": "She is the chairperson.",
+        "cn": "她是主席。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 She；系动词 is；表语 the chairperson。\n动词变形：chair + person → 主席（中性）。\n提示：例句：She is the chairperson.（她是主席。）；要点：chair + person → 主席（中性）",
+        "evol": "chair + person → 主席（中性）。"
+      }
     ],
-    chain:"build 去建造，builder 建造的人，building 建成的楼。"
+    "chain": "chair 是主席的位子，chairman 是坐这位子的人。"
   },
   {
-    en:"business", phonetic:"/ˈbɪznəs/", pos:"n.", zh:"生意；商业；事务",
-    origin:"busy（=忙的）+ -ness（名词后缀）",
-    evolution:"由 busy 加 -ness，本义“忙碌的状态”，后专指要办的正事、买卖。",
-    group:[
-      {w:"business", ph:"/ˈbɪznəs/", pos:"n.", mem:"busy 忙 + -ness → 忙的正事 → 生意", ex:"He runs a small business.", cn:"他经营一家小生意。", gram:"主语 He；谓语 runs；宾语 a small business。"},
-      {w:"busy", ph:"/ˈbɪzi/", pos:"adj.", mem:"忙碌的", ex:"She is busy with homework.", cn:"她忙着做作业。", gram:"主语 She；系动词 is；表语 busy；with homework 对象状语。"},
-      {w:"businessman", ph:"/ˈbɪznəsmæn/", pos:"n.", mem:"business 生意 + man 人 → 商人", ex:"A businessman came to visit.", cn:"一位商人来访。", gram:"主语 A businessman；谓语 came；to visit 目的状语。"}
+    "en": "chant",
+    "phonetic": "/tʃɑːnt/",
+    "pos": "n./v.",
+    "zh": "圣歌；反复吟唱；呼喊",
+    "origin": "cant（=唱，拉丁语 cantare）",
+    "evolution": "拉丁语“唱”，经古法语进入英语；指圣歌，也指有节奏地反复喊唱。",
+    "group": [
+      {
+        "w": "chant",
+        "ph": "/tʃɑːnt/",
+        "pos": "n./v.",
+        "mem": "cant 唱 → 圣歌、反复吟唱",
+        "ex": "The crowd began to chant his name.",
+        "cn": "人群开始反复喊他的名字。",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：主语 The crowd；谓语 began；to chant his name 不定式宾语。\n动词变形：拉丁语“唱”，经古法语进入英语；指圣歌，也指有节奏地反复喊唱。\n提示：例句：The crowd began to chant his name.（人群开始反复喊他的名字。）；要点：cant 唱 → 圣歌、反复吟唱",
+        "evol": "拉丁语“唱”，经古法语进入英语；指圣歌，也指有节奏地反复喊唱。"
+      },
+      {
+        "w": "cant",
+        "ph": "/kænt/",
+        "pos": "v./n.",
+        "mem": "词根 cant 唱 → 行话、吟唱",
+        "ex": "They chanted in the church.",
+        "cn": "他们在教堂唱圣歌。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 They；谓语 chanted；in the church 地点状语。\n动词变形：词根 cant 唱 → 行话、吟唱。\n提示：例句：They chanted in the church.（他们在教堂唱圣歌。）",
+        "evol": "词根 cant 唱 → 行话、吟唱。"
+      }
     ],
-    chain:"busy 是忙，business 是忙的正事，就是生意。"
+    "chain": "chant 反复唱，和词根 cant（唱）是一家人。"
   },
   {
-    en:"camera", phonetic:"/ˈkæmərə/", pos:"n.", zh:"照相机；摄像机",
-    origin:"camera（=房间、暗室，拉丁语 camera “拱顶房间”）",
-    evolution:"原指暗箱（camera obscura），光从小孔进入成像，后专指照相机。",
-    group:[
-      {w:"camera", ph:"/ˈkæmərə/", pos:"n.", mem:"本义暗室 → 暗箱成像 → 相机", ex:"He bought a new camera.", cn:"他买了一台新相机。", gram:"主语 He；谓语 bought；宾语 a new camera。"},
-      {w:"cameraman", ph:"/ˈkæmərəmæn/", pos:"n.", mem:"camera 相机 + man 人 → 摄影师", ex:"The cameraman filmed the scene.", cn:"摄影师拍下了这个场景。", gram:"主语 The cameraman；谓语 filmed；宾语 the scene。"}
+    "en": "cheap",
+    "phonetic": "/tʃiːp/",
+    "pos": "adj./adv.",
+    "zh": "便宜的；廉价地",
+    "origin": "cēap（=交易、价格），古英语原生词",
+    "evolution": "本义买卖、价格，引申为价格低；副词 cheaply。",
+    "group": [
+      {
+        "w": "cheap",
+        "ph": "/tʃiːp/",
+        "pos": "adj.",
+        "mem": "价格低 → 便宜的",
+        "ex": "The shirt is very cheap.",
+        "cn": "这件衬衫很便宜。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 The shirt；系动词 is；表语 very cheap。\n动词变形：副词 cheaply。\n提示：例句：The shirt is very cheap.（这件衬衫很便宜。）；要点：价格低 → 便宜的",
+        "evol": "副词 cheaply。"
+      },
+      {
+        "w": "cheaply",
+        "ph": "/ˈtʃiːpli/",
+        "pos": "adv.",
+        "mem": "cheap + -ly → 便宜地",
+        "ex": "He bought it cheaply.",
+        "cn": "他便宜地买到了它。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 He；谓语 bought；宾语 it；cheaply 状语。\n动词变形：cheap + -ly → 便宜地。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。\n提示：例句：He bought it cheaply.（他便宜地买到了它。）；要点：cheap + -ly → 便宜地",
+        "evol": "cheap + -ly → 便宜地。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。"
+      },
+      {
+        "w": "cheapen",
+        "ph": "/ˈtʃiːpən/",
+        "pos": "v.",
+        "mem": "cheap + -en 使动 → 降价、贬低",
+        "ex": "The shop cheapened the goods.",
+        "cn": "商店降低了商品价格。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The shop；谓语 cheapened；宾语 the goods。\n动词变形：cheap + -en 使动 → 降价、贬低。\n提示：例句：The shop cheapened the goods.（商店降低了商品价格。）；要点：cheap + -en 使动 → 降价、贬低",
+        "evol": "cheap + -en 使动 → 降价、贬低。"
+      }
     ],
-    chain:"camera 本是一间暗室，光进小孔，画面就留下了。"
+    "chain": "cheap 便宜，cheaply 便宜地，cheapen 使变便宜。"
   },
   {
-    en:"candle", phonetic:"/ˈkændl/", pos:"n.", zh:"蜡烛",
-    origin:"cand（=发光、白，拉丁语 candere “发白光”）",
-    evolution:"cand 发光 + -le 表小物 → 会发光的小东西，蜡烛。",
-    group:[
-      {w:"candle", ph:"/ˈkændl/", pos:"n.", mem:"cand 发白光 + -le → 蜡烛", ex:"She lit a candle.", cn:"她点了一支蜡烛。", gram:"主语 She；谓语 lit；宾语 a candle。"},
-      {w:"candid", ph:"/ˈkændɪd/", pos:"adj.", mem:"cand 白 → 心里清白不藏 → 坦白的", ex:"He gave a candid answer.", cn:"他坦白地回答。", gram:"主语 He；谓语 gave；宾语 a candid answer。"},
-      {w:"candidate", ph:"/ˈkændɪdət/", pos:"n.", mem:"古罗马求职者穿白袍 → 候选人", ex:"Three candidates applied.", cn:"三位候选人报了名。", gram:"主语 Three candidates；谓语 applied。"}
+    "en": "cheat",
+    "phonetic": "/tʃiːt/",
+    "pos": "v./n.",
+    "zh": "欺骗；作弊；骗子",
+    "origin": "escheat（=没收），古法语，后演变为欺诈",
+    "evolution": "原指财产被没收，引申为欺诈、考试作弊，名词指骗子。",
+    "group": [
+      {
+        "w": "cheat",
+        "ph": "/tʃiːt/",
+        "pos": "v./n.",
+        "mem": "欺骗、作弊",
+        "ex": "Don't cheat in the exam.",
+        "cn": "考试不要作弊。",
+        "gram": "句子类型：祈使句（动词原形开头，表请求/指令/提醒）\n时态：祈使句：动词原形开头，无时态变化\n句型结构：祈使句：动词原形 + 宾语/状语\n成分：祈使句；谓语 Don't cheat；in the exam 地点状语。\n动词变形：原指财产被没收，引申为欺诈、考试作弊，名词指骗子。\n提示：例句：Don't cheat in the exam.（考试不要作弊。）；要点：欺骗、作弊",
+        "evol": "原指财产被没收，引申为欺诈、考试作弊，名词指骗子。"
+      },
+      {
+        "w": "cheater",
+        "ph": "/ˈtʃiːtə(r)/",
+        "pos": "n.",
+        "mem": "cheat + -er 人 → 骗子",
+        "ex": "He is a cheater.",
+        "cn": "他是个骗子。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 He；系动词 is；表语 a cheater。\n动词变形：cheat + -er 人 → 骗子。\n提示：例句：He is a cheater.（他是个骗子。）；要点：cheat + -er 人 → 骗子",
+        "evol": "cheat + -er 人 → 骗子。"
+      },
+      {
+        "w": "cheating",
+        "ph": "/ˈtʃiːtɪŋ/",
+        "pos": "n.",
+        "mem": "cheat + -ing → 作弊行为",
+        "ex": "Cheating is not allowed.",
+        "cn": "作弊是不允许的。",
+        "gram": "句子类型：动词短语（动宾搭配，非完整句子，动词原形开头）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：动宾短语：动词 + 宾语（+ 状语）\n成分：主语 Cheating；系动词 is；表语 not allowed。\n动词变形：cheat + -ing → 作弊行为。\n提示：例句：Cheating is not allowed.（作弊是不允许的。）；要点：cheat + -ing → 作弊行为",
+        "evol": "cheat + -ing → 作弊行为。"
+      }
     ],
-    chain:"cand 是发白光，candle 是发光的蜡烛，candidate 原是穿白袍的人。"
+    "chain": "cheat 欺骗，cheater 骗子，cheating 作弊行为。"
   },
   {
-    en:"cap", phonetic:"/kæp/", pos:"n./v.", zh:"便帽；盖子；覆盖；限额",
-    origin:"caput（=头，拉丁语 “头”）",
-    evolution:"本义罩住头的帽子，引申瓶盖、笔帽，动词义覆盖、封顶（设上限）。",
-    group:[
-      {w:"cap", ph:"/kæp/", pos:"n./v.", mem:"罩在头上 → 帽子、盖子", ex:"Put on your cap.", cn:"戴上你的帽子。", gram:"祈使句；谓语 Put on；宾语 your cap。"},
-      {w:"capsule", ph:"/ˈkæpsjuːl/", pos:"n.", mem:"cap 壳 + -sule 小 → 小盒子 → 胶囊", ex:"Take one capsule a day.", cn:"每天吃一粒胶囊。", gram:"祈使句；谓语 Take；宾语 one capsule；a day 频度状语。"}
+    "en": "check",
+    "phonetic": "/tʃek/",
+    "pos": "v./n.",
+    "zh": "检查；核对；支票；格子",
+    "origin": "shah（=国王，波斯语）→ 象棋“将军”，经古法语 eschec",
+    "evolution": "本义象棋中“将军”，引申制止、检查、核对；美式英语也指支票。",
+    "group": [
+      {
+        "w": "check",
+        "ph": "/tʃek/",
+        "pos": "v./n.",
+        "mem": "核对、检查；支票",
+        "ex": "Please check your answers.",
+        "cn": "请核对你的答案。",
+        "gram": "句子类型：祈使句（动词原形开头，表请求/指令/提醒）\n时态：祈使句：动词原形开头，无时态变化\n句型结构：祈使句：动词原形 + 宾语/状语\n成分：祈使句；谓语 check；宾语 your answers。\n动词变形：本义象棋中“将军”，引申制止、检查、核对；美式英语也指支票。\n提示：例句：Please check your answers.（请核对你的答案。）；要点：核对、检查；支票",
+        "evol": "本义象棋中“将军”，引申制止、检查、核对；美式英语也指支票。"
+      },
+      {
+        "w": "checker",
+        "ph": "/ˈtʃekə(r)/",
+        "pos": "n.",
+        "mem": "check + -er → 检查员；棋盘格",
+        "ex": "The checker checked the tickets.",
+        "cn": "检票员检查了车票。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The checker；谓语 checked；宾语 the tickets。\n动词变形：check + -er → 检查员；棋盘格。\n提示：例句：The checker checked the tickets.（检票员检查了车票。）；要点：check + -er → 检查员；棋盘格",
+        "evol": "check + -er → 检查员；棋盘格。"
+      },
+      {
+        "w": "check-in",
+        "ph": "/ˈtʃek ɪn/",
+        "pos": "n.",
+        "mem": "check 核对 + in 进入 → 登记入住",
+        "ex": "The check-in desk is over there.",
+        "cn": "值机柜台在那边。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 The check-in desk；系动词 is；表语 over there。\n动词变形：check 核对 + in 进入 → 登记入住。\n提示：例句：The check-in desk is over there.（值机柜台在那边。）；要点：check 核对 + in 进入 → 登记入住",
+        "evol": "check 核对 + in 进入 → 登记入住。"
+      }
     ],
-    chain:"cap 罩在头上是帽子，罩在瓶口是盖子，罩住小盒子就是胶囊。"
+    "chain": "check 核对一下，checker 检查员，check-in 办理入住。"
   },
   {
-    en:"capital", phonetic:"/ˈkæpɪtl/", pos:"n./adj.", zh:"首都；资本；大写字母；首要的",
-    origin:"capit（=头，拉丁语 caput 头）+ -al",
-    evolution:"头是一身之首：城之首是首都，钱之本钱是资本，字之首是大写。",
-    group:[
-      {w:"capital", ph:"/ˈkæpɪtl/", pos:"n./adj.", mem:"capit 头 + -al → 之首 → 首都、资本", ex:"Beijing is the capital of China.", cn:"北京是中国的首都。", gram:"主语 Beijing；系动词 is；表语 the capital；of China 后置定语。"},
-      {w:"capitalism", ph:"/ˈkæpɪtəlɪzəm/", pos:"n.", mem:"capital 资本 + -ism 主义 → 资本主义", ex:"Capitalism depends on markets.", cn:"资本主义依赖市场。", gram:"主语 Capitalism；谓语 depends；on markets 对象状语。"},
-      {w:"capitalize", ph:"/ˈkæpɪtəlaɪz/", pos:"v.", mem:"capital 大写 + -ize 动词化 → 大写、资本化", ex:"Capitalize the first letter.", cn:"把首字母大写。", gram:"祈使句；谓语 Capitalize；宾语 the first letter。"}
+    "en": "cheer",
+    "phonetic": "/tʃɪə(r)/",
+    "pos": "n./v.",
+    "zh": "欢呼；鼓舞；使高兴",
+    "origin": "chiere（=脸、心情），古法语",
+    "evolution": "本义面容、心情，引申为欢呼、振作、使高兴。",
+    "group": [
+      {
+        "w": "cheer",
+        "ph": "/tʃɪə(r)/",
+        "pos": "n./v.",
+        "mem": "心情好 → 欢呼、鼓舞",
+        "ex": "The fans cheered for the team.",
+        "cn": "球迷为球队欢呼。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The fans；谓语 cheered；for the team 对象状语。\n动词变形：本义面容、心情，引申为欢呼、振作、使高兴。\n提示：例句：The fans cheered for the team.（球迷为球队欢呼。）；要点：心情好 → 欢呼、鼓舞",
+        "evol": "本义面容、心情，引申为欢呼、振作、使高兴。"
+      },
+      {
+        "w": "cheerful",
+        "ph": "/ˈtʃɪəfl/",
+        "pos": "adj.",
+        "mem": "cheer + -ful 充满 → 快乐的",
+        "ex": "She has a cheerful voice.",
+        "cn": "她声音欢快。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 She；谓语 has；宾语 a cheerful voice。\n动词变形：cheer + -ful 充满 → 快乐的。【-ful 形容词后缀】（名词→形容词，充满……的）。\n提示：例句：She has a cheerful voice.（她声音欢快。）；要点：cheer + -ful 充满 → 快乐的",
+        "evol": "cheer + -ful 充满 → 快乐的。【-ful 形容词后缀】（名词→形容词，充满……的）。"
+      },
+      {
+        "w": "cheerfully",
+        "ph": "/ˈtʃɪəfəli/",
+        "pos": "adv.",
+        "mem": "cheerful + -ly → 欢快地",
+        "ex": "He smiled cheerfully.",
+        "cn": "他开心地笑了。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 He；谓语 smiled；cheerfully 状语。\n动词变形：cheerful + -ly → 欢快地。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。\n提示：例句：He smiled cheerfully.（他开心地笑了。）；要点：cheerful + -ly → 欢快地",
+        "evol": "cheerful + -ly → 欢快地。【-ly 副词后缀】（形容词→副词，表方式；注意 friendly/lonely 等为形容词）。"
+      }
     ],
-    chain:"cap 是头，capital 是一国之首（首都）、钱财之本（资本）、字之首（大写）。"
+    "chain": "cheer 欢呼，cheerful 乐呵呵的，cheerfully 欢快地。"
   },
   {
-    en:"captain", phonetic:"/ˈkæptɪn/", pos:"n.", zh:"船长；机长；队长；上尉",
-    origin:"capit（=头）+ -ain（表人）→ 居首位的人",
-    evolution:"拉丁 caput 头 + 表人后缀，指居于首位、领头负责的人。",
-    group:[
-      {w:"captain", ph:"/ˈkæptɪn/", pos:"n.", mem:"capit 头 + -ain 人 → 领头的人", ex:"The captain steered the ship.", cn:"船长掌舵。", gram:"主语 The captain；谓语 steered；宾语 the ship。"},
-      {w:"chief", ph:"/tʃiːf/", pos:"adj./n.", mem:"与 cap 同源的“头” → 首位的、首领", ex:"He is the chief engineer.", cn:"他是总工程师。", gram:"主语 He；系动词 is；表语 the chief engineer。"},
-      {w:"capital", ph:"/ˈkæpɪtl/", pos:"n.", mem:"同源“头”，一城之首 → 首都", ex:"the capital city", cn:"首都", gram:"名词词组。"}
+    "en": "cheese",
+    "phonetic": "/tʃiːz/",
+    "pos": "n.",
+    "zh": "奶酪；干酪",
+    "origin": "caseus（=奶酪，拉丁语）",
+    "evolution": "古英语 cēese，指奶酪；拍照时常说 say cheese 让表情微笑。",
+    "group": [
+      {
+        "w": "cheese",
+        "ph": "/tʃiːz/",
+        "pos": "n.",
+        "mem": "拉丁语 caseus → 奶酪",
+        "ex": "I like cheese on bread.",
+        "cn": "我喜欢面包上抹奶酪。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 I；谓语 like；宾语 cheese；on bread 地点状语。\n动词变形：拍照时常说 say cheese 让表情微笑。\n提示：例句：I like cheese on bread.（我喜欢面包上抹奶酪。）",
+        "evol": "拍照时常说 say cheese 让表情微笑。"
+      },
+      {
+        "w": "cheesecake",
+        "ph": "/ˈtʃiːzkeɪk/",
+        "pos": "n.",
+        "mem": "cheese 奶酪 + cake 蛋糕 → 奶酪蛋糕",
+        "ex": "a piece of cheesecake",
+        "cn": "一块奶酪蛋糕",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：名词短语。\n动词变形：cheese 奶酪 + cake 蛋糕 → 奶酪蛋糕。\n提示：例句：a piece of cheesecake（一块奶酪蛋糕）；要点：cheese 奶酪 + cake 蛋糕 → 奶酪蛋糕",
+        "evol": "cheese 奶酪 + cake 蛋糕 → 奶酪蛋糕。"
+      },
+      {
+        "w": "cheesy",
+        "ph": "/ˈtʃiːzi/",
+        "pos": "adj.",
+        "mem": "cheese + -y → 干酪味的；俗气的",
+        "ex": "The pizza is cheesy.",
+        "cn": "这披萨奶酪味很浓。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 The pizza；系动词 is；表语 cheesy。\n动词变形：cheese + -y → 干酪味的；俗气的。\n提示：例句：The pizza is cheesy.（这披萨奶酪味很浓。）；要点：cheese + -y → 干酪味的；俗气的",
+        "evol": "cheese + -y → 干酪味的；俗气的。"
+      }
     ],
-    chain:"cap / capit 都是头，captain 领头的人，chief 首席，capital 首都。"
+    "chain": "cheese 奶酪，cheesecake 奶酪蛋糕，cheesy 满是奶酪味。"
   },
   {
-    en:"catch", phonetic:"/kætʃ/", pos:"v./n.", zh:"抓住；接住；赶上；感染",
-    origin:"cachier（=追捕、捕捉），古法语借词",
-    evolution:"诺曼借词，本义追捕，引申接住、赶上（车）、染上（病）。",
-    group:[
-      {w:"catch", ph:"/kætʃ/", pos:"v./n.", mem:"追捕 → 抓住、接住、赶上", ex:"Catch the ball!", cn:"接住球！", gram:"祈使句；谓语 Catch；宾语 the ball。"},
-      {w:"catch up", ph:"/kætʃ ʌp/", pos:"phr.", mem:"catch 抓 + up 向上 → 追上来、赶上", ex:"Run and catch up with them.", cn:"跑起来追上他们。", gram:"祈使句；谓语 Run and catch up；with them 对象状语。"},
-      {w:"catcher", ph:"/ˈkætʃə(r)/", pos:"n.", mem:"catch + -er 表人 → 接球手", ex:"The catcher caught it well.", cn:"接球手接得很漂亮。", gram:"主语 The catcher；谓语 caught；宾语 it；well 状语。"}
+    "en": "chest",
+    "phonetic": "/tʃest/",
+    "pos": "n.",
+    "zh": "胸部；箱子；金库",
+    "origin": "cista（=箱子，拉丁语），古英语 cist",
+    "evolution": "本义木箱、柜，引申为身体的“箱子”——胸腔，也指金库。",
+    "group": [
+      {
+        "w": "chest",
+        "ph": "/tʃest/",
+        "pos": "n.",
+        "mem": "木箱 → 胸膛、箱子",
+        "ex": "He has a pain in his chest.",
+        "cn": "他胸口疼。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般现在时：主语 + 动词原形/第三人称单数\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 He；谓语 has；宾语 a pain；in his chest 地点状语。\n动词变形：本义木箱、柜，引申为身体的“箱子”——胸腔，也指金库。\n提示：例句：He has a pain in his chest.（他胸口疼。）；要点：木箱 → 胸膛、箱子",
+        "evol": "本义木箱、柜，引申为身体的“箱子”——胸腔，也指金库。"
+      },
+      {
+        "w": "chestnut",
+        "ph": "/ˈtʃestnʌt/",
+        "pos": "n.",
+        "mem": "chest 箱 + nut 坚果 → 栗子",
+        "ex": "Chestnuts are roasted in winter.",
+        "cn": "冬天烤栗子。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓表结构：主语 + 系动词 + 表语\n成分：主语 Chestnuts；谓语 are roasted；in winter 时间状语。\n动词变形：chest 箱 + nut 坚果 → 栗子。\n提示：例句：Chestnuts are roasted in winter.（冬天烤栗子。）；要点：chest 箱 + nut 坚果 → 栗子",
+        "evol": "chest 箱 + nut 坚果 → 栗子。"
+      },
+      {
+        "w": "treasure",
+        "ph": "/ˈtreʒə(r)/",
+        "pos": "n.",
+        "mem": "与 chest 同源，箱中物 → 财宝",
+        "ex": "The chest held treasure.",
+        "cn": "箱子里装着财宝。",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：主语 The chest；谓语 held；宾语 treasure。\n动词变形：与 chest 同源，箱中物 → 财宝。\n提示：例句：The chest held treasure.（箱子里装着财宝。）；要点：与 chest 同源，箱中物 → 财宝",
+        "evol": "与 chest 同源，箱中物 → 财宝。"
+      }
     ],
-    chain:"catch 伸手一抓，抓人、抓球、赶车、染病，都叫 catch。"
+    "chain": "chest 是箱子也是胸膛，treasure 是箱中财宝。"
   },
   {
-    en:"ridge", phonetic:"/rɪdʒ/", pos:"n.", zh:"山脊；脊；隆起线",
-    origin:"hrycg（=脊背），古英语原生词",
-    evolution:"本义背脊，引申山脊、屋脊等长条隆起物。",
-    group:[
-      {w:"ridge", ph:"/rɪdʒ/", pos:"n.", mem:"本义脊背 → 山脊、屋脊", ex:"We walked along the mountain ridge.", cn:"我们沿着山脊走。", gram:"主语 We；谓语 walked；along the mountain ridge 路径状语。"},
-      {w:"bridge", ph:"/brɪdʒ/", pos:"n.", mem:"与 ridge 同源，隆起的通道 → 桥", ex:"a stone bridge", cn:"一座石桥", gram:"名词词组。"}
+    "en": "chop",
+    "phonetic": "/tʃɒp/",
+    "pos": "v./n.",
+    "zh": "砍；劈；排骨",
+    "origin": "ceappian（=砍），古英语，拟声词",
+    "evolution": "模拟砍击声；动词砍、劈，名词指砍下来的肉块——排骨。",
+    "group": [
+      {
+        "w": "chop",
+        "ph": "/tʃɒp/",
+        "pos": "v./n.",
+        "mem": "拟声砍击 → 砍、排骨",
+        "ex": "Chop the onions finely.",
+        "cn": "把洋葱切碎。",
+        "gram": "句子类型：名词短语（非完整句子，没有谓语动词）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：名词短语：冠词/限定词/形容词 + 中心词\n成分：祈使句；谓语 Chop；宾语 the onions；finely 状语。\n动词变形：模拟砍击声；动词砍、劈，名词指砍下来的肉块——排骨。\n提示：例句：Chop the onions finely.（把洋葱切碎。）；要点：拟声砍击 → 砍、排骨",
+        "evol": "模拟砍击声；动词砍、劈，名词指砍下来的肉块——排骨。"
+      },
+      {
+        "w": "chopper",
+        "ph": "/ˈtʃɒpə(r)/",
+        "pos": "n.",
+        "mem": "chop + -er 工具 → 砍刀；直升机",
+        "ex": "The chopper landed on the roof.",
+        "cn": "直升机降落在屋顶。",
+        "gram": "句子类型：陈述句（肯定句）\n时态：一般过去时：主语 + 动词过去式\n句型结构：主谓宾结构：主语 + 谓语 + 宾语\n成分：主语 The chopper；谓语 landed；on the roof 地点状语。\n动词变形：chop + -er 工具 → 砍刀；直升机。\n提示：例句：The chopper landed on the roof.（直升机降落在屋顶。）；要点：chop + -er 工具 → 砍刀；直升机",
+        "evol": "chop + -er 工具 → 砍刀；直升机。"
+      },
+      {
+        "w": "chops",
+        "ph": "/tʃɒps/",
+        "pos": "n.",
+        "mem": "chop 排骨的复数；下颌",
+        "ex": "grilled pork chops",
+        "cn": "烤猪排",
+        "gram": "句子类型：动词短语（动宾搭配，非完整句子，动词原形开头）\n时态：无谓语动词（非完整句子，不涉及时态变化）\n句型结构：动宾短语：动词 + 宾语（+ 状语）\n成分：名词短语。\n动词变形：chop 排骨的复数；下颌。\n提示：例句：grilled pork chops（烤猪排）；要点：chop 排骨的复数；下颌",
+        "evol": "chop 排骨的复数；下颌。"
+      }
     ],
-    chain:"ridge 是山的脊背，bridge 是架起来的隆起通道。"
+    "chain": "chop 一刀砍下去，chopper 是砍刀（也指直升机），chops 是砍下来的排骨。"
   }
 ];
+
 
 /* ============ 构建练习池：主词 + 派生词 ============ */
 const pool = [];
@@ -519,6 +1241,7 @@ document.addEventListener("pointerup", primeAudio, { once:true });
 
 /* ============ 状态 ============ */
 let idx = 0;
+let learnIdx = 0;
 let right = 0, wrong = 0;
 let errSet = new Set();
 let isLearn = true;
@@ -546,6 +1269,7 @@ function applyRange(){
 function current(){ return filtered[idx]; }
 
 function render(){
+  if(isLearn){ renderLearn(); return; }
   const w = current();
   if(!w){ finish(); return; }
   checkedThis = false;
@@ -553,56 +1277,116 @@ function render(){
   answerInput.value = "";
   memoBox.classList.remove("open"); revealBtn.style.display = "block";
 
-  if(isLearn){
-    const main = wordList[w.groupIndex];
-    wordEn.textContent = main.en;
-    wordPhon.textContent = main.phonetic;
-    wordPos.textContent = main.pos;
-    wordZh.textContent = main.zh;
-    mainSoundBtn.dataset.say = main.en;
-
-    memoBox.innerHTML = `
-      <div class="block b-origin">
-        <span class="label">🌱 词根源头</span>
-        <p>${main.origin}</p>
-      </div>
-      <div class="block b-evol">
-        <span class="label">🔄 音变演变</span>
-        <p>${main.evolution}</p>
-      </div>
-      <div class="group-title">🔗 同组串记（派生词均可点进去练）</div>
-      ${main.group.map((g,i)=>`
-        <div class="derive">
-          <div class="derive-head">
-            <span class="derive-w">${g.w}</span>
-            <span class="derive-ph">${g.ph}</span>
-            <span class="derive-pos">${g.pos}</span>
-            <button class="sound-btn" data-say="${g.w}">🔊</button>
-          </div>
-          <div class="derive-mem">${g.mem}</div>
-          <div class="derive-ex">${g.ex} <span class="cn">${g.cn}</span></div>
-          <div class="derive-gram">📝 ${g.gram}</div>
-          <div class="derive-actions">
-            <button class="practice-link" data-gi="${w.groupIndex}" data-di="${i}">✍️ 默写这个词</button>
-          </div>
-        </div>`).join("")}
-      <div class="block b-chain">
-        <span class="label">💡 串记一句话</span>
-        <p>${main.chain}</p>
-      </div>`;
-
-    memoBox.querySelectorAll(".practice-link").forEach(btn=>{
-      btn.onclick = () => practiceDerive(+btn.dataset.gi, +btn.dataset.di);
-    });
-  }else{
-    quizTag.textContent = w.kind === "main" ? `主词 · ${w.mainWord}` : `派生词 · 词根 ${w.mainWord}`;
-    quizZh.textContent = w.zh;
-    quizMem.textContent = w.mem === w.zh ? "" : w.mem;
-    quizSoundBtn.dataset.say = w.en;
-  }
+  quizTag.textContent = w.kind === "main" ? `主词 · ${w.mainWord}` : `派生词 · 词根 ${w.mainWord}`;
+  quizZh.textContent = w.zh;
+  quizMem.textContent = w.mem === w.zh ? "" : w.mem;
+  quizSoundBtn.dataset.say = w.en;
 
   $("countLabel").textContent = `${idx+1} / ${filtered.length}`;
   $("progBar").style.width = ((idx+1)/filtered.length*100) + "%";
+  updateStats();
+}
+
+/* HTML 属性转义：用于 data-say 等双引号属性，避免例句中的 & " < > 破坏属性 */
+function escAttr(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/"/g,"&quot;")
+    .replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+/* 文本内容转义：用于 gram 等正文，避免 < > & 被当作标签 */
+function escHtml(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+/* 零基础语法拆解渲染（最终六块口径）：
+   规范标签：句子类型 / 时态 / 句型结构 / 成分 / 动词变形 / 提示；
+   兼容旧标签别名：类型→句子类型，结构/句型→句型结构，成分拆解→成分，
+   动词时态变化/变形→动词变形，搭配/易错点→提示。 */
+const GRAM_LABEL_ORDER = ["句子类型","时态","句型结构","成分","动词变形","提示"];
+const GRAM_LABEL_ALIAS = {
+  "句子类型":"句子类型","类型":"句子类型",
+  "时态":"时态",
+  "句型结构":"句型结构","句型":"句型结构","结构":"句型结构",
+  "成分拆解":"成分","成分":"成分",
+  "动词时态变化":"动词变形","动词变形":"动词变形","变形":"动词变形",
+  "搭配/易错点":"提示","搭配易错点":"提示","搭配":"提示","易错点":"提示","提示":"提示"
+};
+function normGramLabel(l){ const k=String(l==null?"":l).trim(); return GRAM_LABEL_ALIAS[k]||null; }
+function renderGram(g){
+  const raw = g && g.gram;
+  if(raw == null || raw === "") return "";
+  const row=(lab,txt)=>`<div class="gram-row"><span class="gram-tag">${lab}</span><span class="gram-txt">${escHtml(txt)}</span></div>`;
+  if(typeof raw === "object"){
+    const seen=new Set(); const out=[];
+    GRAM_LABEL_ORDER.forEach(canon=>{
+      for(const k of Object.keys(raw)){
+        if(normGramLabel(k)===canon && !seen.has(canon)){
+          const v=raw[k];
+          if(v!=null && String(v).trim()!==""){ seen.add(canon); out.push(row(canon,String(v))); }
+        }
+      }
+    });
+    return out.join("");
+  }
+  const lines = String(raw).split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+  return lines.map(line => {
+    const m = line.match(/^\s*([^:：]{1,9})\s*[:：]\s*([\s\S]*)$/);
+    if(m){ const canon=normGramLabel(m[1]); if(canon) return row(canon,m[2]); }
+    return `<div class="gram-row"><span class="gram-txt">${escHtml(line)}</span></div>`;
+  }).join("");
+}
+
+/* 学习模式：一个主词串（含同组派生词）为一页，跳过/下一题一次到下一个词串 */
+function renderLearn(){
+  const main = wordList[learnIdx];
+  if(!main){ finish(); return; }
+  checkedThis = false;
+  /* 学习模式默认展开词根助记（含例句喇叭），按钮可收起/展开 */
+  memoBox.classList.add("open");
+  revealBtn.style.display = "block";
+  revealBtn.textContent = "收起词根助记";
+  wordEn.textContent = main.en;
+  wordPhon.textContent = main.phonetic;
+  wordPos.textContent = main.pos;
+  wordZh.textContent = main.zh;
+  mainSoundBtn.dataset.say = main.en;
+
+  memoBox.innerHTML = `
+    <div class="block b-origin">
+      <span class="label">🌱 词根源头</span>
+      <p>${main.origin}</p>
+    </div>
+    <div class="group-title">🔗 同组串记（派生词均可点进去练）</div>
+    ${main.group.map((g,i)=>`
+      <div class="derive">
+        <div class="derive-head">
+          <span class="derive-w">${g.w}</span>
+          <span class="derive-ph">${g.ph}</span>
+          <span class="derive-pos">${g.pos}</span>
+          <button class="sound-btn" data-say="${escAttr(g.w)}">🔊</button>
+        </div>
+        <div class="derive-mem">${g.mem}</div>
+        ${g.evol ? `<div class="derive-evol">🔄 ${g.evol}</div>` : ""}
+        <div class="derive-ex">
+          <button class="sound-btn ex-sound" data-say="${escAttr(g.ex)}" aria-label="朗读例句">🔊</button>
+          <span class="ex-text">${g.ex} <span class="cn">${g.cn}</span></span>
+        </div>
+        <div class="derive-gram">${renderGram(g)}</div>
+        <div class="derive-actions">
+          <button class="practice-link" data-gi="${learnIdx}" data-di="${i}">✍️ 默写这个词</button>
+        </div>
+      </div>`).join("")}
+    <div class="block b-chain">
+      <span class="label">💡 串记一句话</span>
+      <p>${main.chain}</p>
+    </div>`;
+
+  memoBox.querySelectorAll(".practice-link").forEach(btn=>{
+    btn.onclick = () => practiceDerive(+btn.dataset.gi, +btn.dataset.di);
+  });
+
+  $("countLabel").textContent = `${learnIdx+1} / ${wordList.length}`;
+  $("progBar").style.width = ((learnIdx+1)/wordList.length*100) + "%";
   updateStats();
 }
 
@@ -621,6 +1405,8 @@ function switchMode(learn){
   quizView.classList.toggle("active", !learn);
   mainBtn.textContent = learn ? "下一题" : "提交";
   if(!learn) setTimeout(()=>answerInput.focus(), 100);
+  if(learn){ const c = current(); if(c) learnIdx = c.groupIndex; }
+  render();
 }
 
 function practiceDerive(gi, di){
@@ -635,10 +1421,18 @@ function practiceDerive(gi, di){
 }
 
 function next(){
+  if(isLearn){
+    if(learnIdx + 1 >= wordList.length){ finish(); return; }
+    learnIdx++; render(); return;
+  }
   if(idx + 1 >= filtered.length){ finish(); return; }
   idx++; render();
 }
 function prev(){
+  if(isLearn){
+    if(learnIdx === 0) return;
+    learnIdx--; render(); return;
+  }
   if(idx === 0) return;
   idx--; render();
 }
@@ -647,7 +1441,7 @@ function finish(){
   learnView.style.display = "none";
   quizView.classList.remove("active");
   document.querySelector(".card").style.display = "none";
-  $("top").style.display = "none";
+  document.querySelector(".top").style.display = "none";
   document.querySelector(".tabs").style.display = "none";
   rangeBar.style.display = "none";
   document.querySelector(".progress").style.display = "none";
@@ -655,14 +1449,20 @@ function finish(){
   doneStat.textContent = `对 ${right} 题 · 错 ${wrong} 题 · 错题 ${errSet.size} 个`;
 }
 
-revealBtn.onclick = () => { memoBox.classList.add("open"); revealBtn.style.display = "none"; };
+revealBtn.onclick = () => {
+  /* 切换「收起/展开词根助记」，保留 .memo.open 机制 */
+  const open = memoBox.classList.toggle("open");
+  revealBtn.textContent = open ? "收起词根助记" : "展开词根助记";
+  revealBtn.style.display = "block";
+};
 
 mainBtn.onclick = () => {
   if(isLearn){ next(); return; }
   const w = current();
-  const val = answerInput.value.trim().toLowerCase();
+  /* 判分去空白：兼容 ice cream 等带空格答案，保留 trim/lowercase */
+  const val = answerInput.value.trim().toLowerCase().replace(/\s+/g,"");
   if(!val || checkedThis) return;
-  if(val === w.en.toLowerCase()){
+  if(val === w.en.toLowerCase().replace(/\s+/g,"")){
     msgBox.textContent = "✅ 正确"; msgBox.className = "msg ok";
     right++; checkedThis = true; updateStats();
     setTimeout(next, 700);
@@ -687,10 +1487,10 @@ document.querySelectorAll(".range button").forEach(b=>{
 });
 
 $("restartBtn").onclick = () => {
-  idx = 0; right = 0; wrong = 0; errSet.clear();
+  idx = 0; learnIdx = 0; right = 0; wrong = 0; errSet.clear();
   doneView.style.display = "none";
   document.querySelector(".card").style.display = "block";
-  $("top").style.display = "flex";
+  document.querySelector(".top").style.display = "flex";
   document.querySelector(".tabs").style.display = "flex";
   document.querySelector(".progress").style.display = "block";
   switchMode(true);
